@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b7f8c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="English">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=1">
+<link rel="manifest" href="manifest.json">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
+<title>English with Coach Tarek</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#14202e;--mute:#5b6b7c;--acc:#0b7f8c;--acc2:#e6f4f6;--ok:#1b8a4b;--okt:#fff;--bad:#c0392b;--badt:#fff;--line:#dde4ec;--warn:#fff4e0;--warnt:#7a4a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#18232f;--ink:#e8eef5;--mute:#9bacbd;--acc:#35b6c4;--acc2:#12323a;--ok:#4cc58a;--okt:#06190f;--bad:#ef7a6c;--badt:#2a0803;--line:#2a3948;--warn:#3a2a10;--warnt:#ffd79a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom))}
+h1{font-size:19px;margin:6px 0 2px}
+h3{font-size:16px;margin:20px 0 4px;color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.en{direction:ltr;text-align:left;font-weight:600;font-size:18px}
+.big{font-size:22px}
+.pr{color:var(--acc);font-size:15px}
+.ar{color:var(--mute);font-size:14px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.ib{border:1px solid var(--line);background:var(--acc2);border-radius:10px;padding:6px 12px;min-height:44px}
+.ib:disabled{opacity:.4;cursor:default}
+.lnk{border:0;background:none;color:var(--acc);padding:4px 0;font-size:14px;text-decoration:underline}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.days{display:flex;gap:6px;overflow-x:auto;padding:6px 2px}
+.d{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+.d.done{background:var(--ok);color:var(--okt);border-color:var(--ok)}
+.d.cur{outline:2px solid var(--acc);outline-offset:1px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;margin:6px 0;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.opt.aro{text-align:right;direction:rtl}
+.opt.ok{background:var(--ok);color:var(--okt);border-color:var(--ok)}
+.opt.bad{background:var(--bad);color:var(--badt);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.res{min-height:20px;font-size:14px;margin-top:6px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--acc)}
+.done-btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;min-height:48px}
+.done-btn:disabled{opacity:.4;cursor:default}
+.btn2{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--acc2);font-weight:600;min-height:48px}
+.warn{background:var(--warn);color:var(--warnt);border-color:transparent}
+.err{color:var(--bad);font-size:14px;margin:6px 0}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 30%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px;min-height:44px;font-size:14px}
+.seg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:5}
+#tabs button{flex:1;border:0;background:none;padding:4px 2px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px}
+#tabs button.on{color:var(--acc);font-weight:700}
+#tabs .ic{font-size:20px;line-height:1.1}
+.badge{background:var(--bad);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-inline-start:3px}
+#boot{text-align:center;padding:40vh 20px 0;color:var(--mute)}
+#toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#14202e;color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90vw;text-align:center}
+</style>
+</head>
+<body>
+<div id="boot">جاري التحميل…</div>
+
+<form id="login" class="wrap" hidden autocomplete="on">
+  <h1>English with Coach Tarek</h1>
+  <div class="card">
+    <div class="ar">سجّل دخول بنفس حساب تطبيقاتك.</div>
+    <label for="lgEmail">Email</label>
+    <input id="lgEmail" type="email" autocomplete="username" dir="ltr" inputmode="email" autocapitalize="off">
+    <label for="lgPass">Password</label>
+    <input id="lgPass" type="password" autocomplete="current-password" dir="ltr">
+    <div id="lgErr" class="err" hidden></div>
+    <button class="done-btn" id="lgBtn" type="submit" style="margin-top:12px">دخول</button>
+  </div>
+</form>
+
+<div id="app" hidden>
+  <div class="wrap"><div id="syncWarn"></div><div id="view"></div></div>
+  <nav id="tabs">
+    <button type="button" data-tab="lesson"><span class="ic">📘</span>الدرس</button>
+    <button type="button" data-tab="review"><span class="ic">🔁</span><span>المراجعة<span id="dueB" class="badge" hidden></span></span></button>
+    <button type="button" data-tab="mine"><span class="ic">✍️</span>جملي</button>
+    <button type="button" data-tab="set"><span class="ic">⚙️</span>الإعدادات</button>
+  </nav>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ============ المحتوى: 4 أسابيع × 6 أيام (اليوم السادس مراجعة) ============ */
+const W=["التحية والتعارف مع المدرسين","المواعيد والأماكن","الطلبات والمساعدة","الكلام عن الطلاب والاجتماعات"];
+/* s = [English, نطق عربي, المعنى] ؛ b = [frame, [[word, معنى]...]] ؛ d = حوارات: o[0] هي الإجابة الصح */
+const D=[
+/* ---------- الأسبوع 1 ---------- */
+{t:"التحية",
+ s:[["Good morning.","جود مورنينج","صباح الخير"],["How are you today?","هاو آر يو تودي","عامل إيه النهارده؟"],["I'm fine, thank you.","آيم فاين، ثانك يو","أنا كويس، شكرًا"],["Nice to meet you.","نايس تو ميت يو","تشرفت بيك"],["See you later.","سي يو ليتر","أشوفك بعدين"]],
+ b:["I'm ___.",[["fine","كويس"],["good","تمام"],["tired","تعبان"],["ready","جاهز"]]],
+ d:[{q:"Good morning! How are you?",qa:"صباح الخير! عامل إيه؟",o:["I'm fine, thank you. And you?","Yes, I am good morning.","Me fine you?"],oa:"أنا كويس، شكرًا. وأنت؟"}]},
+{t:"جمل الإنقاذ: لما ما أفهمش",
+ s:[["Excuse me.","إكسكيوز مي","لو سمحت"],["Sorry, I didn't understand.","سوري، آي ديدنت أندرستاند","آسف، ما فهمتش"],["Can you repeat that, please?","كان يو ريبيت ذات، بليز","ممكن تعيد تاني لو سمحت؟"],["Can you speak slowly, please?","كان يو سبيك سلولي، بليز","ممكن تتكلم ببطء لو سمحت؟"],["Thank you very much.","ثانك يو فيري ماتش","شكرًا جزيلًا"]],
+ b:["Can you ___, please?",[["repeat that","تعيد تاني"],["speak slowly","تتكلم ببطء"],["help me","تساعدني"],["wait a minute","تستنى دقيقة"]]],
+ d:[{q:"The meeting is at ten, in room twelve.",qa:"(المدرس بيتكلم بسرعة) الاجتماع الساعة ١٠ في غرفة ١٢.",o:["Sorry, can you repeat that, please?","Yes yes, ok.","What? No understand."],oa:"آسف، ممكن تعيد تاني لو سمحت؟"}]},
+{t:"أعرّف بنفسي",
+ s:[["My name is Tarek.","ماي نيم إز طارق","اسمي طارق"],["I'm the PE teacher.","آيم ذا بي إي تيتشر","أنا مدرس التربية البدنية"],["I teach sports and swimming.","آي تيتش سبورتس آند سويمينج","أنا بدرّس رياضة وسباحة"],["I'm new in this section.","آيم نيو إن ذيس سيكشن","أنا جديد في القسم ده"],["I'm from Egypt.","آيم فروم إيجيبت","أنا من مصر"]],
+ b:["I teach ___.",[["sports","رياضة"],["swimming","سباحة"],["basketball","كرة السلة"],["fitness","لياقة"]]],
+ d:[{q:"Hi, I'm Sarah, the English teacher. What do you teach?",qa:"أهلًا، أنا سارة مدرسة الإنجليزي. أنت بتدرّس إيه؟",o:["I'm Tarek. I teach PE and swimming.","I am teach PE swimming.","Yes, I'm Tarek English."],oa:"أنا طارق. بدرّس تربية بدنية وسباحة."}]},
+{t:"أسأل المدرسين",
+ s:[["What's your name?","واتس يور نيم","اسمك إيه؟"],["What do you teach?","وات دو يو تيتش","بتدرّس إيه؟"],["Which grade do you teach?","ويتش جريد دو يو تيتش","بتدرّس أنهي صف؟"],["How long have you worked here?","هاو لونج هاف يو ووركت هير","بتشتغل هنا بقالك قد إيه؟"],["Where is the teachers' room?","وير إز ذا تيتشرز روم","فين غرفة المدرسين؟"]],
+ b:["Where is the ___?",[["gym","الجيم"],["office","المكتب"],["library","المكتبة"],["playground","الملعب"]]],
+ d:[{q:"Hi, I'm Mike. Nice to meet you.",qa:"أهلًا، أنا مايك. تشرفت بيك.",o:["Nice to meet you too, Mike. I'm Tarek.","Me too nice Mike.","Yes, you are Mike."],oa:"وأنا كمان تشرفت يا مايك. أنا طارق."}]},
+{t:"كلام يومي بسيط",
+ s:[["How was your weekend?","هاو واز يور ويكند","الويك إند كان عامل إزاي؟"],["It was good, thanks.","إت واز جود، ثانكس","كان كويس، شكرًا"],["The weather is hot today.","ذا ويذر إز هوت تودي","الجو حر النهارده"],["I'm very busy today.","آيم فيري بيزي تودي","أنا مشغول جدًا النهارده"],["Have a nice day.","هاف أ نايس داي","يومك سعيد"]],
+ b:["I'm ___ today.",[["busy","مشغول"],["tired","تعبان"],["happy","مبسوط"],["ready","جاهز"]]],
+ d:[{q:"How was your weekend?",qa:"الويك إند كان عامل إزاي؟",o:["It was good, thanks. How about you?","My weekend is good was.","Yes, weekend."],oa:"كان كويس، شكرًا. وأنت؟"}]},
+{t:"مراجعة الأسبوع 1",
+ s:[["Can you repeat that, please?","كان يو ريبيت ذات، بليز","ممكن تعيد تاني لو سمحت؟"],["Sorry, I didn't understand.","سوري، آي ديدنت أندرستاند","آسف، ما فهمتش"],["Nice to meet you.","نايس تو ميت يو","تشرفت بيك"],["What do you teach?","وات دو يو تيتش","بتدرّس إيه؟"],["I'm very busy today.","آيم فيري بيزي تودي","أنا مشغول جدًا النهارده"]],
+ b:["Sorry, I didn't ___.",[["understand","فهمت"],["hear that","سمعت ده"],["know that","عرفت ده"],["get that","استوعب ده"]]],
+ d:[{q:"Hello! You must be the new PE teacher.",qa:"أهلًا! أكيد أنت مدرس التربية البدنية الجديد.",o:["Yes, I'm Tarek. Nice to meet you.","Yes, you must Tarek me.","I'm new teacher the PE yes."],oa:"أيوه، أنا طارق. تشرفت بيك."},
+    {q:"The staff meeting is on Thursday at ten, in room twelve.",qa:"اجتماع المدرسين يوم الخميس الساعة ١٠ في غرفة ١٢.",o:["Sorry, can you repeat that, please?","Yes yes, ok.","What? No understand."],oa:"آسف، ممكن تعيد تاني لو سمحت؟"},
+    {q:"How are you today?",qa:"عامل إيه النهارده؟",o:["I'm fine, thank you. How about you?","Fine me today thanks.","Yes, I am how."],oa:"أنا كويس، شكرًا. وأنت؟"}]},
+/* ---------- الأسبوع 2 ---------- */
+{t:"الوقت",
+ s:[["What time is the class?","وات تايم إز ذا كلاس","الحصة الساعة كام؟"],["The class starts at eight.","ذا كلاس ستارتس آت إيت","الحصة بتبدأ الساعة ٨"],["The class ends at nine.","ذا كلاس إندز آت ناين","الحصة بتخلص الساعة ٩"],["What time is the break?","وات تايم إز ذا بريك","الفسحة الساعة كام؟"],["I'm free after lunch.","آيم فري آفتر لانش","أنا فاضي بعد الغدا"]],
+ b:["The class starts at ___.",[["seven","٧"],["eight","٨"],["nine","٩"],["ten","١٠"]]],
+ d:[{q:"What time is your class with Grade 5?",qa:"حصتك مع الصف الخامس الساعة كام؟",o:["It starts at nine.","It is start nine.","At the nine class."],oa:"بتبدأ الساعة ٩."}]},
+{t:"أيام الأسبوع",
+ s:[["Today is Sunday.","تودي إز صندي","النهارده الأحد"],["I have class on Monday.","آي هاف كلاس أون موندي","عندي حصة يوم الاتنين"],["The match is on Thursday.","ذا ماتش إز أون ثيرزداي","المباراة يوم الخميس"],["See you tomorrow.","سي يو تومورو","أشوفك بكرة"],["I'm free on Wednesday.","آيم فري أون وينزداي","أنا فاضي يوم الأربعاء"]],
+ b:["I'm free on ___.",[["Sunday","الأحد"],["Tuesday","الثلاثاء"],["Wednesday","الأربعاء"],["Thursday","الخميس"]]],
+ d:[{q:"Are you free on Tuesday?",qa:"أنت فاضي يوم الثلاثاء؟",o:["Sorry, I'm busy on Tuesday. I'm free on Wednesday.","Tuesday I'm no free.","Yes free Wednesday busy."],oa:"آسف، أنا مشغول يوم الثلاثاء. أنا فاضي الأربعاء."}]},
+{t:"الأماكن في المدرسة",
+ s:[["The gym is on the first floor.","ذا جيم إز أون ذا فيرست فلور","الجيم في الدور الأول"],["Let's go to the playground.","ليتس جو تو ذا بلاي جراوند","يلا نروح الملعب"],["Where is the sports hall?","وير إز ذا سبورتس هول","فين صالة الألعاب؟"],["The equipment is in the store room.","ذي إكويبمنت إز إن ذا ستور روم","الأدوات في المخزن"],["Please, follow me.","بليز، فولو مي","اتفضل ورايا"]],
+ b:["Let's go to the ___.",[["gym","الجيم"],["playground","الملعب"],["pool","حمام السباحة"],["classroom","الفصل"]]],
+ d:[{q:"Excuse me, where is the gym?",qa:"لو سمحت، فين الجيم؟",o:["The gym is on the first floor. Follow me, please.","Gym first floor go.","I am not know."],oa:"الجيم في الدور الأول. اتفضل ورايا."}]},
+{t:"الاتجاهات",
+ s:[["Go straight.","جو ستريت","امشي على طول"],["Turn left.","ترن ليفت","لف شمال"],["Turn right.","ترن رايت","لف يمين"],["It's next to the library.","إتس نكست تو ذا لايبريري","جنب المكتبة"],["It's upstairs.","إتس أبستيرز","في الدور اللي فوق"]],
+ b:["It's ___ the library.",[["next to","جنب"],["behind","ورا"],["in front of","قدام"],["near","قريب من"]]],
+ d:[{q:"Where is the sports hall?",qa:"فين صالة الألعاب؟",o:["Go straight, then turn left.","Straight go left turn.","Is hall sport."],oa:"امشي على طول وبعدين لف شمال."}]},
+{t:"جدول حصصي",
+ s:[["I have PE classes today.","آي هاف بي إي كلاسيز تودي","عندي حصص تربية بدنية النهارده"],["I have three classes today.","آي هاف ثري كلاسيز تودي","عندي ٣ حصص النهارده"],["My first class is at eight.","ماي فيرست كلاس إز آت إيت","أول حصة عندي الساعة ٨"],["I'm on duty during the break.","آيم أون ديوتي ديورينج ذا بريك","أنا مناوب في الفسحة"],["I need the field for my class.","آي نيد ذا فيلد فور ماي كلاس","محتاج الملعب لحصتي"]],
+ b:["I have ___ classes today.",[["two","٢"],["three","٣"],["four","٤"],["five","٥"]]],
+ d:[{q:"Do you have classes today?",qa:"عندك حصص النهارده؟",o:["Yes, I have four classes today.","Yes I have class four today is.","I classes today."],oa:"أيوه، عندي ٤ حصص النهارده."}]},
+{t:"مراجعة الأسبوع 2",
+ s:[["What time is the class?","وات تايم إز ذا كلاس","الحصة الساعة كام؟"],["Where is the sports hall?","وير إز ذا سبورتس هول","فين صالة الألعاب؟"],["Go straight.","جو ستريت","امشي على طول"],["I'm free on Wednesday.","آيم فري أون وينزداي","أنا فاضي يوم الأربعاء"],["It's next to the library.","إتس نكست تو ذا لايبريري","جنب المكتبة"]],
+ b:["It's ___ the gym.",[["next to","جنب"],["behind","ورا"],["in front of","قدام"],["near","قريب من"]]],
+ d:[{q:"What time does your class end?",qa:"حصتك بتخلص الساعة كام؟",o:["It ends at nine.","It is end nine.","Class ending at is nine."],oa:"بتخلص الساعة ٩."},
+    {q:"Can you tell me where the library is?",qa:"ممكن تقولي فين المكتبة؟",o:["Go straight, then turn right. It's next to the gym.","Straight go right library gym.","The library is I don't."],oa:"امشي على طول وبعدين لف يمين. هي جنب الجيم."},
+    {q:"Are you free tomorrow after lunch?",qa:"أنت فاضي بكرة بعد الغدا؟",o:["Yes, I'm free after lunch.","Yes, free I am lunch.","Tomorrow lunch yes free."],oa:"أيوه، أنا فاضي بعد الغدا."}]},
+/* ---------- الأسبوع 3 ---------- */
+{t:"أطلب حاجة",
+ s:[["Can I use the field?","كان آي يوز ذا فيلد","ممكن أستخدم الملعب؟"],["Can I borrow a ball?","كان آي بورو أ بول","ممكن أستلف كورة؟"],["Could you help me, please?","كود يو هيلب مي، بليز","ممكن تساعدني لو سمحت؟"],["I need a whistle.","آي نيد أ ويسل","محتاج صفارة"],["Do you have a key?","دو يو هاف أ كي","معاك مفتاح؟"]],
+ b:["I need a ___.",[["ball","كورة"],["whistle","صفارة"],["key","مفتاح"],["stopwatch","ساعة إيقاف"]]],
+ d:[{q:"Do you need something?",qa:"محتاج حاجة؟",o:["Yes, I need the key for the gym, please.","Yes me key gym.","I am needing of key."],oa:"أيوه، محتاج مفتاح الجيم لو سمحت."}]},
+{t:"تغيير الميعاد والمكان",
+ s:[["Is the field free now?","إز ذا فيلد فري ناو","الملعب فاضي دلوقتي؟"],["The field is busy.","ذا فيلد إز بيزي","الملعب مشغول"],["Can we change the time?","كان وي تشينج ذا تايم","ممكن نغير الميعاد؟"],["Can we use the hall instead?","كان وي يوز ذا هول إنستيد","ممكن نستخدم الصالة بدل كده؟"],["That's fine with me.","ذاتس فاين ويذ مي","ده مناسب ليا"]],
+ b:["Can we ___?",[["change the time","نغير الميعاد"],["start now","نبدأ دلوقتي"],["use the hall","نستخدم الصالة"],["wait here","نستنى هنا"]]],
+ d:[{q:"Sorry, I have the field now. Can you come at ten?",qa:"آسف، الملعب معايا دلوقتي. ممكن تيجي الساعة ١٠؟",o:["Yes, that's fine with me.","No fine ten me.","Ten is yes field."],oa:"أيوه، ده مناسب ليا."}]},
+{t:"مشكلة في الحصة",
+ s:[["There is a problem.","ذير إز أ بروبلم","فيه مشكلة"],["A student is hurt.","أ ستيودنت إز هيرت","فيه طالب اتعور"],["I need the nurse, please.","آي نيد ذا نيرس، بليز","محتاج الممرضة لو سمحت"],["Please call his parents.","بليز كول هيز بيرنتس","اتصل بأهله لو سمحت"],["It's not serious.","إتس نوت سيريس","مش خطير"]],
+ b:["I need the ___, please.",[["nurse","الممرضة"],["doctor","الدكتور"],["principal","المدير"],["supervisor","المشرف"]]],
+ d:[{q:"What happened?",qa:"إيه اللي حصل؟",o:["A student is hurt. I need the nurse, please.","Student hurt nurse need me.","He is the problem hurt."],oa:"فيه طالب اتعور. محتاج الممرضة لو سمحت."}]},
+{t:"أكلم المنسق",
+ s:[["Can I talk to you for a minute?","كان آي توك تو يو فور أ مينيت","ممكن أتكلم معاك دقيقة؟"],["I have a question.","آي هاف أ كويستشن","عندي سؤال"],["What should I do?","وات شود آي دو","المفروض أعمل إيه؟"],["Thank you for your help.","ثانك يو فور يور هيلب","شكرًا على مساعدتك"],["I'll do it today.","آيل دو إت تودي","هعملها النهارده"]],
+ b:["I have a ___.",[["question","سؤال"],["problem","مشكلة"],["suggestion","اقتراح"],["meeting","اجتماع"]]],
+ d:[{q:"Yes, how can I help you?",qa:"أيوه، أقدر أساعدك إزاي؟",o:["I have a question about the schedule.","I have question schedule about.","Help me schedule yes."],oa:"عندي سؤال عن الجدول."}]},
+{t:"أكلم الطلاب",
+ s:[["Please line up.","بليز لاين أب","اصطفوا لو سمحتوا"],["Be careful.","بي كيرفول","خلي بالك"],["Everyone, listen to me.","إيفري وان، ليسن تو مي","الكل يسمعني"],["Drink some water.","درينك سام ووتر","اشرب مياه"],["Well done!","ويل دان","برافو!"]],
+ b:["Please ___.",[["line up","اصطفوا"],["sit down","اقعدوا"],["stop","وقفوا"],["come here","تعالوا هنا"]]],
+ d:[{q:"Your students are very loud today.",qa:"طلابك صوتهم عالي أوي النهارده.",o:["I'm sorry. I'll talk to them.","Sorry loud students me talk.","No, they are quiet loud."],oa:"آسف. هكلمهم."}]},
+{t:"مراجعة الأسبوع 3",
+ s:[["Can I use the field?","كان آي يوز ذا فيلد","ممكن أستخدم الملعب؟"],["Could you help me, please?","كود يو هيلب مي، بليز","ممكن تساعدني لو سمحت؟"],["I have a question.","آي هاف أ كويستشن","عندي سؤال"],["Be careful.","بي كيرفول","خلي بالك"],["That's fine with me.","ذاتس فاين ويذ مي","ده مناسب ليا"]],
+ b:["Could you ___, please?",[["help me","تساعدني"],["repeat that","تعيد تاني"],["wait here","تستنى هنا"],["open the door","تفتح الباب"]]],
+ d:[{q:"The field is busy now. Can you use the hall?",qa:"الملعب مشغول دلوقتي. ممكن تستخدم الصالة؟",o:["Yes, that's fine with me.","Hall field yes busy.","No fine hall me."],oa:"أيوه، ده مناسب ليا."},
+    {q:"Do you need anything?",qa:"محتاج حاجة؟",o:["Yes, could you help me with the equipment, please?","Yes help equipment me please could.","I need to equipment help."],oa:"أيوه، ممكن تساعدني في الأدوات لو سمحت؟"},
+    {q:"Is everything okay?",qa:"كل حاجة تمام؟",o:["Not really. A student is hurt.","No okay student hurt is.","Everything hurt not."],oa:"مش أوي. فيه طالب اتعور."}]},
+/* ---------- الأسبوع 4 ---------- */
+{t:"أوصف الطلاب بشكل إيجابي",
+ s:[["He is a good student.","هي إز أ جود ستيودنت","هو طالب كويس"],["She is very active.","شي إز فيري أكتيف","هي نشيطة جدًا"],["He works hard.","هي ووركس هارد","هو بيجتهد"],["She is good at swimming.","شي إز جود آت سويمينج","هي شاطرة في السباحة"],["He likes football.","هي لايكس فوتبول","هو بيحب الكورة"]],
+ b:["He is good at ___.",[["swimming","السباحة"],["football","الكورة"],["running","الجري"],["basketball","كرة السلة"]]],
+ d:[{q:"How is Ahmed in your class?",qa:"أحمد عامل إيه في حصتك؟",o:["He is a good student. He works hard.","He good student hard work.","Ahmed is working good."],oa:"هو طالب كويس. بيجتهد."}]},
+{t:"أوصف المشاكل بهدوء",
+ s:[["He needs to improve.","هي نيدز تو إمبروف","محتاج يتحسن"],["He doesn't listen.","هي دازنت ليسن","مش بيسمع الكلام"],["He is often late.","هي إز أوفن ليت","بيتأخر كتير"],["He forgot his sports uniform.","هي فورجت هيز سبورتس يونيفورم","نسي لبس الرياضة"],["I will talk to him.","آي ويل توك تو هيم","هكلمه"]],
+ b:["He needs to ___.",[["improve","يتحسن"],["practice more","يتمرن أكتر"],["listen","يسمع الكلام"],["be on time","يكون في الميعاد"]]],
+ d:[{q:"Is there any problem with Omar?",qa:"فيه مشكلة مع عمر؟",o:["He is often late. I will talk to him.","Omar late much talk him.","Yes problem is Omar late."],oa:"بيتأخر كتير. هكلمه."}]},
+{t:"الاجتماعات",
+ s:[["When is the meeting?","وين إز ذا ميتينج","الاجتماع إمتى؟"],["I will attend the meeting.","آي ويل أتند ذا ميتينج","هحضر الاجتماع"],["I'm sorry, I'm late.","آيم سوري، آيم ليت","آسف، أنا اتأخرت"],["I agree with you.","آي أجري ويذ يو","أنا موافقك"],["I have a suggestion.","آي هاف أ سَجِستشن","عندي اقتراح"]],
+ b:["The meeting is at ___.",[["nine","٩"],["ten","١٠"],["eleven","١١"],["twelve","١٢"]]],
+ d:[{q:"We have a meeting at twelve. Can you come?",qa:"عندنا اجتماع الساعة ١٢. تقدر تيجي؟",o:["Yes, I will be there at twelve.","Yes I there twelve.","Meeting I come yes."],oa:"أيوه، هكون موجود الساعة ١٢."}]},
+{t:"التقارير",
+ s:[["I will send you the report.","آي ويل سيند يو ذا ريبورت","هبعتلك التقرير"],["The report is ready.","ذا ريبورت إز ريدي","التقرير جاهز"],["I need two more days.","آي نيد تو مور ديز","محتاج يومين كمان"],["Can you send me the details?","كان يو سيند مي ذا ديتيلز","ممكن تبعتلي التفاصيل؟"],["I'll check and tell you.","آيل تشيك آند تيل يو","هراجع وأقولك"]],
+ b:["I need ___ more days.",[["two","٢"],["three","٣"],["four","٤"],["five","٥"]]],
+ d:[{q:"Is the report ready?",qa:"التقرير جاهز؟",o:["Not yet. I need two more days.","No ready I need days.","Yes not ready two."],oa:"لسه. محتاج يومين كمان."}]},
+{t:"اليوم الرياضي",
+ s:[["We have a sports day next week.","وي هاف أ سبورتس داي نكست ويك","عندنا يوم رياضي الأسبوع الجاي"],["The students will compete in teams.","ذا ستيودنتس ويل كومبيت إن تيمز","الطلاب هيتنافسوا في فرق"],["I need your help with the schedule.","آي نيد يور هيلب ويذ ذا سكيجول","محتاج مساعدتك في الجدول"],["Can you announce it to the students?","كان يو أناونس إت تو ذا ستيودنتس","ممكن تعلن للطلاب؟"],["It will be fun.","إت ويل بي فان","هتبقى ممتعة"]],
+ b:["We have a ___ next week.",[["sports day","يوم رياضي"],["match","مباراة"],["meeting","اجتماع"],["test","اختبار"]]],
+ d:[{q:"What's your plan for sports day?",qa:"إيه خطتك لليوم الرياضي؟",o:["The students will compete in teams. I need your help with the schedule.","Students teams compete help schedule me.","Sports day plan is yes teams."],oa:"الطلاب هيتنافسوا في فرق. محتاج مساعدتك في الجدول."}]},
+{t:"مراجعة الأسبوع 4",
+ s:[["He works hard.","هي ووركس هارد","هو بيجتهد"],["He needs to improve.","هي نيدز تو إمبروف","محتاج يتحسن"],["I will talk to him.","آي ويل توك تو هيم","هكلمه"],["I have a suggestion.","آي هاف أ سَجِستشن","عندي اقتراح"],["I will send you the report.","آي ويل سيند يو ذا ريبورت","هبعتلك التقرير"]],
+ b:["I will send you the ___.",[["report","التقرير"],["schedule","الجدول"],["list","القائمة"],["details","التفاصيل"]]],
+ d:[{q:"How are the students in Grade 7?",qa:"الطلاب في الصف السابع عاملين إيه؟",o:["Most of them are good. Some students need to improve.","Most good some improve need students.","They are good need improve."],oa:"أغلبهم كويسين. بعض الطلاب محتاجين يتحسنوا."},
+    {q:"Can you attend the meeting on Sunday?",qa:"تقدر تحضر الاجتماع يوم الأحد؟",o:["Yes, I will attend the meeting.","Yes I attending meeting Sunday.","Meeting I yes will."],oa:"أيوه، هحضر الاجتماع."},
+    {q:"When can you send me the report?",qa:"تقدر تبعتلي التقرير إمتى؟",o:["I'll send it tomorrow.","Tomorrow I send report will.","Is send the tomorrow."],oa:"هبعته بكرة."}]}
+];
+
+/* ============ أدوات ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2800)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ymd(new Date());
+function addDays(ds,n){const d=new Date(ds+"T12:00:00");d.setDate(d.getDate()+n);return ymd(d)}
+function nice(ds){const t=today();if(ds<=t)return "النهارده";if(ds===addDays(t,1))return "بكرة";const p=ds.split("-");return +p[2]+"/"+(+p[1])}
+/* رقم ثابت لكل جملة (من النص الإنجليزي) */
+function hid(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))>>>0;return "s"+h.toString(36)}
+/* Sign-in log, shared by all the apps on this site */
+function authLog(m,x){
+  try{const a=JSON.parse(localStorage.getItem("fbAuthLog")||"[]");
+    a.push(Object.assign({a:"ENGLISH",t:Date.now(),m:m},x||{}));
+    localStorage.setItem("fbAuthLog",JSON.stringify(a.slice(-20)))}catch(e){}
+}
+
+/* كل جمل الدروس (من غير تكرار) */
+const LIB={};
+D.forEach(x=>x.s.forEach(s=>{const id=hid(s[0]);if(!LIB[id])LIB[id]={e:s[0],p:s[1],a:s[2]}}));
+
+/* ============ الحفظ ============
+   P = {done:{يوم:1}, dates:[أيام التمرين], srs:{id:{b,due,t}}, mine:{id:{e,a,p,t,del}}, set:{pr,t}}
+   الحفظ على الموبايل + Firebase (english/progress). الدمج بياخد الأحدث من كل جملة ومبيمسحش حاجة. */
+const KEY="english_v1",FLAG="fbIn_english";
+const GAPS=[1,3,7,14,30,60,120];
+function obj(v){return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
+function normP(x){
+  x=obj(x);const s=obj(x.set);
+  return {done:Object.assign({},obj(x.done)),
+    dates:Array.isArray(x.dates)?x.dates.filter(d=>typeof d==="string"):[],
+    srs:Object.assign({},obj(x.srs)),mine:Object.assign({},obj(x.mine)),
+    set:{pr:["auto","all","none"].indexOf(s.pr)>-1?s.pr:"auto",t:+s.t||0}};
+}
+function canon(v){
+  if(Array.isArray(v))return "["+v.map(canon).join(",")+"]";
+  if(v&&typeof v==="object")return "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canon(v[k])).join(",")+"}";
+  return JSON.stringify(v===undefined?null:v);
+}
+/* الأحدث يكسب؛ لو نفس الوقت بالظبط نختار بقاعدة ثابتة علشان الجهازين يوصلوا لنفس النتيجة */
+function newer(x,y){if(!y||typeof y!=="object")return x;if(!x||typeof x!=="object")return y;
+  const a=+x.t||0,b=+y.t||0;if(a!==b)return a>b?x:y;return canon(x)>=canon(y)?x:y}
+function mergeP(a,b){
+  a=normP(a);b=normP(b);const o=normP(a);
+  o.done={};Object.keys(a.done).concat(Object.keys(b.done)).forEach(k=>{o.done[k]=1});
+  o.dates=[...new Set(a.dates.concat(b.dates))].sort();
+  ["srs","mine"].forEach(f=>{Object.keys(b[f]).forEach(k=>{const w=newer(o[f][k],b[f][k]);if(w)o[f][k]=w})});
+  o.set=newer(a.set,b.set);
+  return o;
+}
+let P=normP(null);
+try{P=normP(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function save(){saveLocal();schedulePush()}
+
+/* ============ Firebase sync ============ */
+let SIGNED=false,EMAIL="",SYNC="off",pushT=null,pushing=false,pushAgain=false,OUT=false;
+function setSync(s){
+  if(SYNC===s)return;SYNC=s;
+  const w=$("syncWarn");
+  if(w)w.innerHTML=s==="denied"?`<div class="card warn">⚠️ Firebase رافض الحفظ. تقدمك متحفظ على الموبايل بس دلوقتي.</div>`:"";
+  if(TAB==="set"&&!$("app").hidden)renderSet();
+}
+function schedulePush(ms){if(!SIGNED||!window.EN_FB)return;clearTimeout(pushT);pushT=setTimeout(push,ms==null?1200:ms)}
+async function push(){
+  if(!SIGNED||!window.EN_FB)return;
+  if(pushing){pushAgain=true;return}
+  pushing=true;pushAgain=false;
+  try{const m=await window.EN_FB.tx(remote=>mergeP(P,remote));adopt(m);setSync("ok")}
+  catch(e){const d=e&&e.code==="permission-denied";setSync(d?"denied":"err");if(!d)schedulePush(30000)}
+  pushing=false;if(pushAgain)schedulePush(300);
+}
+function adopt(m){const n=mergeP(P,m);if(canon(n)!==canon(P)){P=n;saveLocal();refresh()}}
+/* بيتنادي من Firebase لما الداتا اللي على السيرفر تتغير */
+function onRemote(data){
+  setSync("ok");
+  const r=normP(data);adopt(r);
+  if(data==null||canon(mergeP(r,P))!==canon(r))schedulePush(400);
+}
+function onSyncErr(e){setSync(e&&e.code==="permission-denied"?"denied":"err")}
+addEventListener("online",()=>{if(SYNC==="err")schedulePush(500)});
+
+/* ============ الصوت ============ */
+let VOICE=null;
+const ODD=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|fred|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
+function pickVoice(){
+  const all=speechSynthesis.getVoices(),us=all.filter(x=>/^en[-_]US/i.test(x.lang));
+  VOICE=us.find(x=>/samantha/i.test(x.name))||us.find(x=>/google us english|aria|jenny/i.test(x.name))||us.find(x=>!ODD.test(x.name))||all.find(x=>/^en/i.test(x.lang)&&!ODD.test(x.name))||null;
+}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,rate){
+  if(!("speechSynthesis" in window)){toast("الصوت مش مدعوم هنا");return}
+  stopRec();speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang="en-US";if(VOICE)u.voice=VOICE;u.rate=rate||0.9;
+  speechSynthesis.speak(u);
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let REC=null;const MICR={};
+function stopRec(){if(REC){REC._quiet=true;try{REC.abort()}catch(e){}REC=null}}
+/* I'm = I am, 8 = eight ... علشان التقييم ميظلمكش */
+const CONTR={"i'm":"i am","it's":"it is","that's":"that is","let's":"let us","i'll":"i will","you'll":"you will","we'll":"we will","didn't":"did not","doesn't":"does not","don't":"do not","isn't":"is not","won't":"will not","can't":"can not","cannot":"can not","what's":"what is","where's":"where is","there's":"there is","he's":"he is","she's":"she is","you're":"you are","we're":"we are","they're":"they are","pe":"p e","ok":"okay"};
+const NUM={"1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve"};
+function norm(s){
+  return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]/g," ").split(/\s+/)
+    .map(w=>w.replace(/^'+|'+$/g,"")).filter(Boolean)
+    .map(w=>CONTR[w]||NUM[w]||w).join(" ").split(" ").filter(Boolean);
+}
+function score(t,s){
+  const a=norm(t),pool=norm(s);if(!a.length)return 0;
+  let hit=0;a.forEach(w=>{const i=pool.indexOf(w);if(i>-1){hit++;pool.splice(i,1)}});
+  return Math.round(hit/a.length*100);
+}
+function mic(t,rid){
+  const out=$(rid);if(!out)return;
+  if(!SR){out.textContent="الـ 🎤 مش مدعوم هنا. جرّب تفتح الصفحة من Safari.";return}
+  stopRec();try{speechSynthesis.cancel()}catch(e){}
+  const r=new SR();REC=r;r.lang="en-US";r.interimResults=false;r.continuous=false;r.maxAlternatives=3;
+  let got=false;out.textContent="🎤 اتكلم دلوقتي…";delete MICR[rid];
+  r.onresult=e=>{
+    if(r._quiet)return;got=true;
+    let best=-1,said="";const res=e.results[0];
+    for(let i=0;i<res.length;i++){const a=res[i].transcript,s=score(t,a);if(s>best){best=s;said=a}}
+    const h=(best>=80?"✅ ممتاز":best>=50?"🟡 قرّب":"🔴 جرّب تاني")+" — "+best+"%<br><small>سمعتك بتقول: <span class=\"ltr\">"+esc(said)+"</span></small>";
+    MICR[rid]=h;const o=$(rid);if(o)o.innerHTML=h;
+  };
+  r.onerror=e=>{
+    if(r._quiet)return;got=true;const c=e&&e.error,o=$(rid);if(!o)return;
+    o.textContent=c==="not-allowed"||c==="service-not-allowed"?"الـ 🎤 مقفول. شوف الإعدادات ⚙️ إزاي تفعّله."
+      :c==="no-speech"?"ما سمعتش حاجة. جرّب تاني."
+      :c==="network"?"الـ 🎤 محتاج نت. جرّب تاني.":"حصلت مشكلة في الـ 🎤. جرّب تاني.";
+  };
+  r.onend=()=>{if(REC===r)REC=null;if(!got&&!r._quiet){const o=$(rid);if(o)o.textContent="ما سمعتش حاجة. جرّب تاني."}};
+  try{r.start()}catch(e){out.textContent="حصلت مشكلة في الـ 🎤. جرّب تاني."}
+}
+const micRes=rid=>MICR[rid]||"";
+
+/* ============ الجمل والمراجعة ============ */
+function item(id){
+  if(LIB[id])return LIB[id];
+  const m=P.mine[id];return m&&!m.del?{e:m.e,p:m.p||"",a:m.a,mine:1}:null;
+}
+function allItems(){return Object.keys(LIB).map(k=>LIB[k]).concat(Object.keys(P.mine).map(k=>P.mine[k]).filter(m=>m&&!m.del))}
+function dueIds(){
+  const t=today();
+  return Object.keys(P.srs).filter(id=>item(id)&&P.srs[id]&&P.srs[id].due<=t)
+    .sort((a,b)=>P.srs[a].due<P.srs[b].due?-1:P.srs[a].due>P.srs[b].due?1:(+P.srs[a].b||0)-(+P.srs[b].b||0));
+}
+function nextDue(){let m=null;Object.keys(P.srs).forEach(id=>{if(item(id)&&P.srs[id]&&(!m||P.srs[id].due<m))m=P.srs[id].due});return m}
+function markDay(){const t=today();if(P.dates.indexOf(t)<0){P.dates.push(t);P.dates.sort()}}
+function showPr(i,L){return P.set.pr==="all"||(P.set.pr==="auto"&&cur<12)||(L&&L.pr[i])}
+
+/* ============ التنقل ============ */
+let TAB="lesson";
+function go(t){TAB=t;stopRec();try{speechSynthesis.cancel()}catch(e){}if(t==="review")startReview();draw();window.scrollTo(0,0);if(t==="review")autoSay()}
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+function badge(){const n=dueIds().length,b=$("dueB");b.hidden=!n;b.textContent=n}
+function draw(){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===TAB));
+  badge();
+  if(TAB==="review")renderReview();else if(TAB==="mine")renderMine();else if(TAB==="set")renderSet();else renderLesson();
+}
+/* بعد ما الداتا تيجي من جهاز تاني: نحدّث من غير ما نمسح اللي أنت بتعمله */
+function refresh(){
+  if($("app").hidden)return;badge();
+  if(TAB==="lesson"){const h=$("hdr");if(h)h.outerHTML=hdrHTML();const b=$("dueBox");if(b)b.outerHTML=dueHTML();updateDone()}
+  else if(TAB==="mine"){const l=$("mList");if(l)l.innerHTML=mineList()}
+  else if(TAB==="set")renderSet();
+  else if(TAB==="review"&&(!RV||RV.end))renderReview();
+}
+
+/* ============ الدرس ============ */
+function firstOpen(){for(let i=0;i<D.length;i++)if(!P.done[i])return i;return D.length-1}
+let cur=firstOpen();
+const LS={};
+function lsOf(n){
+  if(!LS[n]){const x=D[n],idx=x.s.map((_,i)=>i);
+    LS[n]={dsh:x.d.map(()=>shuffle([0,1,2])),dok:x.d.map(()=>false),dbad:x.d.map(()=>[]),
+      lord:shuffle(idx),lopt:idx.map(i=>shuffle([i].concat(shuffle(idx.filter(j=>j!==i&&x.s[j][2]!==x.s[i][2])).slice(0,2)))),
+      lok:idx.map(()=>false),lbad:idx.map(()=>[]),bw:-1,pr:{},spk:{}}}
+  return LS[n];
+}
+function setDay(n){cur=n;for(const k in MICR)delete MICR[k];stopRec();draw();window.scrollTo(0,0)}
+function hdrHTML(){
+  const wk=Math.floor(cur/6),dy=cur%6+1,doneN=Object.keys(P.done).filter(k=>+k<D.length).length;
+  return `<div class="card" id="hdr">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الأسبوع ${wk+1} – اليوم ${dy}</b><span class="ar">✅ ${doneN}/${D.length} · 📅 ${P.dates.length} يوم تمرين</span></div>
+    <div class="ar">${esc(W[wk])}</div>
+    <div class="bar"><i style="width:${doneN/D.length*100}%"></i></div>
+    <div class="days" id="days">${D.map((_,i)=>`<button type="button" class="d ${P.done[i]?"done":""} ${i===cur?"cur":""}" onclick="setDay(${i})" aria-label="يوم ${i+1}">${i+1}</button>`).join("")}</div>
+  </div>`;
+}
+function dueHTML(){
+  const n=dueIds().length;
+  return n?`<div class="card" id="dueBox"><b>🔁 عندك ${n} جملة للمراجعة النهارده</b><div class="ar">ابدأ بيها قبل الدرس الجديد، دي أهم حاجة علشان متنساش.</div><div class="row"><button type="button" class="ib" onclick="go('review')">ابدأ المراجعة</button></div></div>`:`<div id="dueBox"></div>`;
+}
+function renderLesson(){
+  const x=D[cur],L=lsOf(cur),[fr,ws]=x.b,parts=fr.split("___");
+  let h=`<h1>English with Coach Tarek</h1>${hdrHTML()}${dueHTML()}
+  <h3>١) جمل اليوم: ${esc(x.t)}</h3>
+  <div class="ar">اسمع الجملة، كررها بصوتك، وبعدين اضغط 🎤 وقولها.</div>`;
+  x.s.forEach((s,i)=>{
+    h+=`<div class="card"><div class="en">${esc(s[0])}</div>
+    <div class="pr" id="pr${i}">${showPr(i,L)?esc(s[1]):(P.set.pr==="none"?"":`<button type="button" class="lnk" onclick="showPron(${i})">👁 اعرض النطق بالعربي</button>`)}</div>
+    <div class="ar">${esc(s[2])}</div>
+    <div class="row"><button type="button" class="ib" data-say="${esc(s[0])}">🔊 اسمع</button><button type="button" class="ib" data-slow="${esc(s[0])}">🐢 بطيء</button><button type="button" class="ib" data-mic="${esc(s[0])}" data-rid="r${i}">🎤 قولها</button></div>
+    <div class="res" id="r${i}">${micRes("r"+i)}</div></div>`;
+  });
+  h+=`<h3>٢) اسمع واختار المعنى</h3>
+  <div class="ar">اضغط 🔊 واسمع الجملة من غير ما تشوفها، واختار معناها.</div>`;
+  L.lord.forEach((i,n)=>{
+    const ok=L.lok[i];
+    h+=`<div class="card"><div class="row" style="margin-top:0;align-items:center"><button type="button" class="ib" data-say="${esc(x.s[i][0])}">🔊 اسمع</button><button type="button" class="ib" data-slow="${esc(x.s[i][0])}">🐢</button><span class="ar">جملة ${n+1}</span></div>
+    ${L.lopt[i].map(j=>{const c=ok&&j===i?"ok":L.lbad[i].indexOf(j)>-1?"bad":"";return `<button type="button" class="opt aro ${c}" id="l${i}_${j}" onclick="lpick(${i},${j})" ${ok||c?"disabled":""}>${esc(x.s[j][2])}</button>`}).join("")}
+    <div class="res" id="lr${i}">${ok?`✅ <span class="ltr">${esc(x.s[i][0])}</span>`:""}</div></div>`;
+  });
+  const bs=L.bw>-1?fr.replace("___",ws[L.bw][0]):"";
+  h+=`<h3>٣) كوّن جملتك</h3>
+  <div class="card"><div class="ar">اختار كلمة، اسمع الجملة، وبعدين قولها بصوتك:</div>
+  <div class="en" id="bsent" style="margin:8px 0">${bs?esc(bs):esc(parts[0])+"<u>______</u>"+esc(parts[1])}</div>
+  <div class="row">${ws.map((w,i)=>`<button type="button" class="ib" onclick="build(${i})"><span class="ltr">${esc(w[0])}</span> <small class="ar">${esc(w[1])}</small></button>`).join("")}</div>
+  <div class="row"><button type="button" class="ib" id="bsay" data-say="${esc(bs)}" ${bs?"":"disabled"}>🔊 اسمع</button><button type="button" class="ib" id="bmic" data-mic="${esc(bs)}" data-rid="rb" ${bs?"":"disabled"}>🎤 قولها</button></div>
+  <div class="res" id="rb">${micRes("rb")}</div></div>
+  <h3>٤) حوار</h3>`;
+  x.d.forEach((d,i)=>{
+    h+=`<div class="card"><div style="display:flex;gap:8px;align-items:flex-start"><button type="button" class="ib" data-say="${esc(d.q)}" aria-label="اسمع السؤال">🔊</button><div><div class="en">${esc(d.q)}</div><div class="ar">${esc(d.qa)}</div></div></div>
+    <div class="ar" style="margin-top:10px">اختار الرد الصح:</div>
+    ${L.dsh[i].map(k=>{const c=L.dok[i]&&k===0?"ok":L.dbad[i].indexOf(k)>-1?"bad":"";return `<button type="button" class="opt ${c}" id="o${i}_${k}" onclick="pick(${i},${k})" ${L.dok[i]||c?"disabled":""}>${esc(d.o[k])}</button>`}).join("")}
+    <div class="res" id="dm${i}">${L.dok[i]?dialogOk(d,i):""}</div></div>`;
+  });
+  h+=`<h3>٥) اتكلم من غير ما تشوف <small class="ar">(اختياري)</small></h3>
+  <div class="ar">اسمع السؤال، ورد بصوتك من غير ما تبص على الكلام.</div>`;
+  x.d.forEach((d,i)=>{
+    const shown=L.spk[i];
+    h+=`<div class="card"><div class="row" style="margin-top:0"><button type="button" class="ib" data-say="${esc(d.q)}">🔊 اسمع السؤال</button><button type="button" class="ib" data-mic="${esc(d.o[0])}" data-rid="sp${i}">🎤 رد</button><button type="button" class="ib" onclick="spShow(${i})">👁 اكشف</button></div>
+    <div id="spt${i}">${shown?spText(d):""}</div>
+    <div class="res" id="sp${i}">${micRes("sp"+i)}</div></div>`;
+  });
+  h+=`<div style="margin-top:20px"><button type="button" class="done-btn" id="donebtn" onclick="finish()" disabled>✅ خلصت اليوم</button></div>
+  <div class="ar" id="donehint" style="margin-top:6px;text-align:center"></div>
+  <div class="ar" style="margin-top:18px;text-align:center">الأسابيع 5–8 (ولي الأمر) هتتضاف بعد ما تخلص الـ 4 أسابيع دول.</div>`;
+  $("view").innerHTML=h;
+  updateDone();
+  const c=document.querySelector("#days .cur");if(c)try{c.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}
+}
+function showPron(i){const L=lsOf(cur);L.pr[i]=true;const e=$("pr"+i);if(e)e.textContent=D[cur].s[i][1]}
+function dialogOk(d,i){return `✅ صح. المعنى: ${esc(d.oa)}<div class="row"><button type="button" class="ib" data-say="${esc(d.o[0])}">🔊 اسمع</button><button type="button" class="ib" data-mic="${esc(d.o[0])}" data-rid="dmr${i}">🎤 قولها بصوتك</button></div><div class="res" id="dmr${i}">${micRes("dmr"+i)}</div>`}
+function spText(d){return `<div class="en" style="font-size:15px;margin-top:8px">Q: ${esc(d.q)}</div><div class="en" style="color:var(--ok)">A: ${esc(d.o[0])}</div>`}
+function spShow(i){const L=lsOf(cur);L.spk[i]=true;const e=$("spt"+i);if(e)e.innerHTML=spText(D[cur].d[i])}
+function lpick(i,j){
+  const L=lsOf(cur),x=D[cur];if(L.lok[i])return;
+  const btn=$(`l${i}_${j}`),res=$("lr"+i);
+  if(j===i){
+    L.lok[i]=true;btn.classList.add("ok");
+    L.lopt[i].forEach(k=>{const b=$(`l${i}_${k}`);if(b)b.disabled=true});
+    res.innerHTML=`✅ <span class="ltr">${esc(x.s[i][0])}</span>`;updateDone();
+  }else{
+    if(L.lbad[i].indexOf(j)<0)L.lbad[i].push(j);btn.classList.add("bad");btn.disabled=true;
+    res.textContent="❌ لأ. اسمعها تاني وجرّب.";
+  }
+}
+function build(i){
+  const L=lsOf(cur),[fr,ws]=D[cur].b,sent=fr.replace("___",ws[i][0]);L.bw=i;
+  $("bsent").textContent=sent;
+  $("bsay").dataset.say=sent;$("bsay").disabled=false;
+  $("bmic").dataset.mic=sent;$("bmic").disabled=false;
+  $("rb").textContent="";delete MICR.rb;
+  say(sent);
+}
+function pick(i,k){
+  const L=lsOf(cur);if(L.dok[i])return;
+  const d=D[cur].d[i],btn=$(`o${i}_${k}`),res=$("dm"+i);
+  if(k===0){
+    L.dok[i]=true;btn.classList.add("ok");
+    L.dsh[i].forEach(j=>{const b=$(`o${i}_${j}`);if(b)b.disabled=true});
+    res.innerHTML=dialogOk(d,i);
+    say(d.o[0]);updateDone();
+  }else{
+    if(L.dbad[i].indexOf(k)<0)L.dbad[i].push(k);btn.classList.add("bad");btn.disabled=true;
+    res.textContent="❌ الجملة دي غلط أو مش طبيعية. جرّب تاني.";
+  }
+}
+function updateDone(){
+  const b=$("donebtn"),hint=$("donehint");if(!b)return;
+  const L=lsOf(cur),ld=L.lok.filter(v=>!v).length,dd=L.dok.filter(v=>!v).length,was=!!P.done[cur],last=cur===D.length-1;
+  if(was){b.disabled=last;b.textContent=last?"✅ اليوم ده خلصان":"✅ اليوم ده خلصان — روح لليوم اللي بعده";hint.textContent="";return}
+  b.disabled=!!(ld||dd);b.textContent="✅ خلصت اليوم";
+  const left=[];if(ld)left.push(ld+" من «اسمع واختار»");if(dd)left.push(dd+" من «الحوار»");
+  hint.textContent=left.length?"فاضل: "+left.join(" و "):"";
+}
+function finish(){
+  const was=!!P.done[cur];
+  if(!was){
+    const L=lsOf(cur);if(!(L.dok.every(Boolean)&&L.lok.every(Boolean)))return;
+    P.done[cur]=1;markDay();const t=Date.now(),tm=addDays(today(),1);
+    D[cur].s.forEach(s=>{const id=hid(s[0]);if(!P.srs[id])P.srs[id]={b:0,due:tm,t:t}});
+    save();
+  }
+  if(cur<D.length-1){setDay(cur+1);if(!was)toast("👏 برافو! جمل النهارده هترجعلك في المراجعة من بكرة")}
+  else{draw();if(!was)toast("🎉 خلصت الـ 4 أسابيع!")}
+}
+
+/* ============ المراجعة ============ */
+let RV=null;
+function startReview(){
+  if(RV&&!RV.end)return;
+  const ids=dueIds();
+  RV={q:ids.slice(0,10).map(id=>({id:id,re:false})),i:0,n:0,ok:0,end:false,c:null};
+  newCard();
+}
+function newCard(){
+  for(const k in MICR)delete MICR[k];
+  while(RV.i<RV.q.length&&!item(RV.q[RV.i].id))RV.i++;
+  const c=RV.q[RV.i];
+  if(!c){RV.end=true;RV.c=null;return}
+  const it=item(c.id),mode=Math.random()<.5?"listen":"recall";
+  let opts=null;
+  if(mode==="listen"){const pool=shuffle([...new Set(allItems().map(o=>o.a).filter(a=>a!==it.a))]).slice(0,2);opts=shuffle([it.a].concat(pool))}
+  RV.c={id:c.id,re:c.re,mode:mode,opts:opts,ans:-1,rev:false,pr:false};
+}
+function autoSay(){if(TAB==="review"&&RV&&RV.c&&RV.c.mode==="listen"&&RV.c.ans<0){const it=item(RV.c.id);if(it)say(it.e)}}
+function grade(ok){
+  const c=RV.c;
+  if(!c.re){
+    RV.n++;if(ok)RV.ok++;
+    const s=P.srs[c.id]||{b:0},b=ok?Math.min((+s.b||0)+1,GAPS.length-1):0;
+    P.srs[c.id]={b:b,due:addDays(today(),GAPS[b]),t:Date.now()};
+    markDay();save();
+    if(!ok)RV.q.push({id:c.id,re:true});
+  }
+}
+function rvAns(j){
+  const c=RV&&RV.c;if(!c||c.ans>-1)return;
+  const it=item(c.id);c.ans=j;grade(c.opts[j]===it.a);renderReview();
+}
+function rvReveal(){if(!RV||!RV.c)return;RV.c.rev=true;renderReview();const it=item(RV.c.id);if(it)say(it.e)}
+function rvRate(ok){const c=RV&&RV.c;if(!c||!c.rev||c.done)return;c.done=true;grade(ok);rvNext()}
+function rvNext(){RV.i++;newCard();if(RV.end)badge();renderReview();window.scrollTo(0,0);autoSay()}
+function rvAgain(){RV=null;startReview();badge();renderReview();window.scrollTo(0,0);autoSay()}
+function rvPr(){if(RV&&RV.c){RV.c.pr=true;renderReview()}}
+function prLine(it,c){
+  if(!it.p)return "";
+  if(P.set.pr==="all"||c.pr)return `<div class="pr">${esc(it.p)}</div>`;
+  return `<button type="button" class="lnk" onclick="rvPr()">👁 اعرض النطق بالعربي</button>`;
+}
+function renderReview(){
+  let h=`<h1>🔁 المراجعة</h1>`;
+  if(!RV||(RV.end&&RV.n===0)){
+    const nd=nextDue(),total=Object.keys(P.srs).filter(id=>item(id)).length;
+    h+=`<div class="card">${total?`🎉 مفيش مراجعة النهارده.<div class="ar">المراجعة الجاية: ${nd?nice(nd):"—"} · ${total} جملة في المراجعة</div>`
+      :`لسه مفيش جمل في المراجعة.<div class="ar">خلّص أول درس، وجمله هتيجي هنا من بكرة.</div>`}</div>
+      <button type="button" class="btn2" onclick="go('lesson')">📘 روح للدرس</button>`;
+    $("view").innerHTML=h;return;
+  }
+  if(RV.end){
+    const more=dueIds().length;
+    h+=`<div class="card"><b>✅ خلصت المراجعة</b><div class="ar">عرفت ${RV.ok} من ${RV.n} من أول مرة.</div></div>
+    ${more?`<button type="button" class="done-btn" onclick="rvAgain()">🔁 كمّل (${more} جملة كمان)</button><div style="height:8px"></div>`:""}
+    <button type="button" class="btn2" onclick="go('lesson')">📘 روح للدرس</button>`;
+    $("view").innerHTML=h;return;
+  }
+  const c=RV.c,it=item(c.id),tot=RV.q.length;
+  h+=`<div class="ar">جملة ${RV.i+1} من ${tot}${c.re?" · (تاني مرة)":""}</div><div class="bar"><i style="width:${RV.i/tot*100}%"></i></div>`;
+  if(c.mode==="listen"){
+    h+=`<div class="card"><div class="ar">اسمع الجملة واختار معناها:</div>
+    <div class="row"><button type="button" class="ib" data-say="${esc(it.e)}">🔊 اسمع</button><button type="button" class="ib" data-slow="${esc(it.e)}">🐢 بطيء</button></div>
+    ${c.opts.map((a,j)=>{const cls=c.ans<0?"":a===it.a?"ok":j===c.ans?"bad":"";return `<button type="button" class="opt aro ${cls}" onclick="rvAns(${j})" ${c.ans>-1?"disabled":""}>${esc(a)}</button>`}).join("")}`;
+    if(c.ans>-1){
+      h+=`<div class="res">${c.opts[c.ans]===it.a?"✅ صح":"❌ لأ، الصح متعلّم بالأخضر. هترجعلك تاني."}</div>
+      <div class="en" style="margin-top:8px">${esc(it.e)}</div>${prLine(it,c)}
+      <div class="row"><button type="button" class="ib" data-mic="${esc(it.e)}" data-rid="rvm">🎤 قولها</button></div><div class="res" id="rvm">${micRes("rvm")}</div></div>
+      <button type="button" class="done-btn" onclick="rvNext()">التالي ←</button>`;
+    }else h+=`</div>`;
+  }else{
+    h+=`<div class="card"><div class="ar">قول الجملة دي بالإنجليزي:</div><div class="big" style="margin:6px 0">${esc(it.a)}</div>
+    <div class="row"><button type="button" class="ib" data-mic="${esc(it.e)}" data-rid="rvm">🎤 قولها</button>${c.rev?"":`<button type="button" class="ib" onclick="rvReveal()">👁 اكشف</button>`}</div>
+    <div class="res" id="rvm">${micRes("rvm")}</div>`;
+    if(c.rev){
+      h+=`<div class="en" style="margin-top:8px">${esc(it.e)}</div>${prLine(it,c)}
+      <div class="row"><button type="button" class="ib" data-say="${esc(it.e)}">🔊 اسمع</button><button type="button" class="ib" data-slow="${esc(it.e)}">🐢 بطيء</button></div></div>
+      <div class="row"><button type="button" class="done-btn" style="flex:1;background:var(--ok);color:var(--okt)" onclick="rvRate(true)">✅ عرفتها</button><button type="button" class="done-btn" style="flex:1;background:var(--bad);color:var(--badt)" onclick="rvRate(false)">❌ نسيتها</button></div>`;
+    }else h+=`<div class="ar" style="margin-top:6px">فكّر فيها الأول، وبعدين اكشف وقارن.</div></div>`;
+  }
+  $("view").innerHTML=h;
+}
+
+/* ============ جملي ============ */
+let DEL=null;
+function renderMine(){
+  $("view").innerHTML=`<h1>✍️ جملي</h1>
+  <div class="ar">جمل محتاجها في شغلك. اكتبها هنا وهتدخل في المراجعة من النهارده.</div>
+  <div class="card">
+    <label for="mE">الجملة بالإنجليزي</label>
+    <input id="mE" dir="ltr" maxlength="200" autocapitalize="sentences" placeholder="Can I leave early today?">
+    <div class="row"><button type="button" class="ib" onclick="mineTry()">🔊 اسمعها</button></div>
+    <label for="mA">معناها بالعربي</label>
+    <input id="mA" maxlength="200" placeholder="ممكن أمشي بدري النهارده؟">
+    <label for="mP">النطق بالعربي (اختياري)</label>
+    <input id="mP" maxlength="200">
+    <div class="err" id="mErr" hidden></div>
+    <button type="button" class="done-btn" style="margin-top:12px" onclick="addMine()">➕ ضيف الجملة</button>
+  </div>
+  <div id="mList">${mineList()}</div>`;
+}
+function mineList(){
+  const ids=Object.keys(P.mine).filter(id=>P.mine[id]&&!P.mine[id].del).sort((a,b)=>(+P.mine[b].t||0)-(+P.mine[a].t||0));
+  if(!ids.length)return `<div class="ar" style="text-align:center;margin-top:14px">لسه ما ضفتش جمل.</div>`;
+  return ids.map(id=>{const m=P.mine[id],s=P.srs[id];
+    return `<div class="card"><div class="en">${esc(m.e)}</div>${m.p?`<div class="pr">${esc(m.p)}</div>`:""}<div class="ar">${esc(m.a)}</div>
+    <div class="row"><button type="button" class="ib" data-say="${esc(m.e)}">🔊</button><button type="button" class="ib" data-slow="${esc(m.e)}">🐢</button><button type="button" class="ib" onclick="delMine('${id}')">${DEL===id?"متأكد؟ اضغط تاني":"🗑 امسح"}</button></div>
+    ${s?`<div class="ar" style="margin-top:4px">المراجعة الجاية: ${nice(s.due)}</div>`:""}</div>`}).join("");
+}
+function mineTry(){const e=$("mE").value.trim();if(e)say(e)}
+function addMine(){
+  const e=$("mE").value.trim().replace(/\s+/g," "),a=$("mA").value.trim(),p=$("mP").value.trim(),er=$("mErr");
+  er.hidden=true;
+  if(!/[a-z]/i.test(e)){er.textContent="اكتب الجملة بالإنجليزي.";er.hidden=false;return}
+  if(!a){er.textContent="اكتب معناها بالعربي.";er.hidden=false;return}
+  const dup=Object.keys(P.mine).some(k=>P.mine[k]&&!P.mine[k].del&&P.mine[k].e.toLowerCase()===e.toLowerCase())||Object.keys(LIB).some(k=>LIB[k].e.toLowerCase()===e.toLowerCase());
+  if(dup){er.textContent="الجملة دي موجودة عندك بالفعل.";er.hidden=false;return}
+  const t=Date.now(),id="m"+t.toString(36);
+  P.mine[id]={e:e,a:a,p:p,t:t};P.srs[id]={b:0,due:today(),t:t};
+  save();
+  $("mE").value="";$("mA").value="";$("mP").value="";
+  $("mList").innerHTML=mineList();badge();toast("✅ اتضافت، وهتلاقيها في المراجعة");
+}
+function delMine(id){
+  if(DEL!==id){DEL=id;$("mList").innerHTML=mineList();clearTimeout(delMine.t);delMine.t=setTimeout(()=>{DEL=null;const l=$("mList");if(l)l.innerHTML=mineList()},3000);return}
+  DEL=null;const m=P.mine[id];if(!m)return;
+  P.mine[id]={e:m.e,a:m.a,p:m.p||"",t:Date.now(),del:1};
+  save();$("mList").innerHTML=mineList();badge();toast("اتمسحت");
+}
+
+/* ============ الإعدادات ============ */
+let OUTARM=false;
+function renderSet(){
+  const st={ok:"✅ تقدمك متحفظ على Firebase.",wait:"⏳ بيتوصل بـ Firebase…",
+    denied:"⚠️ Firebase رافض الحفظ. تقدمك متحفظ على الموبايل بس دلوقتي.",
+    err:"⚠️ مفيش اتصال دلوقتي. تقدمك متحفظ على الموبايل، وهيتبعت لما النت يرجع.",off:"⏳ لسه مش متوصل."}[SYNC]||"";
+  const pr=P.set.pr;
+  $("view").innerHTML=`<h1>⚙️ الإعدادات</h1>
+  <div class="card"><b>الحساب</b><div class="ar">${EMAIL?`داخل بـ: <span class="ltr">${esc(EMAIL)}</span>`:"…"}</div><div style="margin-top:6px">${st}</div></div>
+  <div class="card"><b>النطق بالعربي</b><div class="ar">بالتدريج: ظاهر في أول أسبوعين، وبعد كده بتدوس عليه لو احتجته.</div>
+    <div class="seg" style="margin-top:8px"><button type="button" class="${pr==="auto"?"on":""}" onclick="setPr('auto')">بالتدريج</button><button type="button" class="${pr==="all"?"on":""}" onclick="setPr('all')">دايمًا ظاهر</button><button type="button" class="${pr==="none"?"on":""}" onclick="setPr('none')">مستخبي</button></div></div>
+  <div class="card"><b>جرّب الصوت والمايك</b>
+    <div class="row"><button type="button" class="ib" data-say="Good morning. How are you today?">🔊 جرّب الصوت</button><button type="button" class="ib" data-mic="Good morning" data-rid="mt">🎤 قول: Good morning</button></div>
+    <div class="res" id="mt">${micRes("mt")}</div>
+    <div class="ar" style="margin-top:8px">لو الـ 🎤 مش شغال على الـ iPhone:<br>
+    ١) Settings ← General ← Keyboard ← فعّل Enable Dictation.<br>
+    ٢) لما يسألك عن المايك أو التعرف على الكلام اختار Allow.<br>
+    ٣) لو لسه مش شغال من أيقونة الشاشة الرئيسية، افتح التطبيق من Safari. كل الحاجات التانية بتشتغل عادي من غير المايك.</div></div>
+  <div class="card"><b>📅 أيام التمرين</b><div class="ar">${P.dates.length} يوم${P.dates.length?" · آخر يوم: "+esc(P.dates[P.dates.length-1]):""}</div></div>
+  <button type="button" class="btn2" id="outBtn" onclick="signOutTap()">${OUTARM?"متأكد؟ اضغط تاني":"تسجيل الخروج"}</button>
+  <div class="ar" style="text-align:center;margin-top:12px">English v1 · 2026-12-17</div>`;
+}
+function setPr(v){P.set={pr:v,t:Date.now()};save();renderSet()}
+function signOutTap(){
+  if(!OUTARM){OUTARM=true;renderSet();setTimeout(()=>{OUTARM=false;if(TAB==="set"&&!$("app").hidden)renderSet()},3000);return}
+  if(!window.EN_FB)return;OUT=true;authLog("btn");window.EN_FB.out();
+}
+
+/* ============ الأزرار (🔊 🐢 🎤) ============ */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.say!==undefined&&b.dataset.say!=="")say(b.dataset.say);
+  else if(b.dataset.slow!==undefined&&b.dataset.slow!=="")say(b.dataset.slow,0.6);
+  else if(b.dataset.mic!==undefined&&b.dataset.mic!=="")mic(b.dataset.mic,b.dataset.rid);
+});
+
+/* ============ الدخول ============ */
+let SHOWN=false;
+function showApp(){if(SHOWN)return;SHOWN=true;$("boot").hidden=true;$("login").hidden=true;$("app").hidden=false;draw()}
+/* بيتنادي من Firebase */
+function onAuth(u){
+  $("boot").hidden=true;
+  if(u){
+    SIGNED=true;EMAIL=u.email||"";try{localStorage.setItem(FLAG,"1")}catch(e){}
+    setSync("wait");showApp();if(TAB==="set")renderSet();
+  }else{
+    const was=SIGNED;SIGNED=false;let f=null;
+    try{f=localStorage.getItem(FLAG);localStorage.removeItem(FLAG)}catch(e){}
+    if((was||f==="1")&&!OUT)authLog(was?"gone":"start");
+    if(was){location.reload();return}
+    SHOWN=false;$("app").hidden=true;$("login").hidden=false;setSync("off");
+  }
+}
+$("login").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const er=$("lgErr"),btn=$("lgBtn"),em=$("lgEmail").value.trim(),pw=$("lgPass").value;er.hidden=true;
+  if(!em||!pw){er.textContent="اكتب الإيميل والباسورد.";er.hidden=false;return}
+  if(!window.EN_FB){er.textContent="لسه بيحمّل. اتأكد من النت وجرّب تاني.";er.hidden=false;return}
+  btn.disabled=true;btn.textContent="بيدخل…";
+  try{await window.EN_FB.signIn(em,pw);$("lgPass").value=""}
+  catch(x){const c=x&&x.code||"";er.textContent=c.includes("too-many")?"محاولات كتير. استنى شوية وجرّب تاني.":c.includes("network")?"مفيش نت. اتأكد من الاتصال.":"الإيميل أو الباسورد غلط.";er.hidden=false}
+  btn.disabled=false;btn.textContent="دخول";
+});
+/* دخلت قبل كده: افتح على طول من الحفظ اللي على الموبايل */
+try{if(localStorage.getItem(FLAG)==="1")showApp()}catch(e){}
+setTimeout(()=>{const b=$("boot");if(b&&!b.hidden){authLog("slow");b.innerHTML='النت بطيء. <button type="button" class="ib" onclick="location.reload()">جرّب تاني</button>'}},8000);
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeFirestore, doc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({
+  apiKey:"AIzaSyCLxD-fduSa6kgqnk8pJj8HwtzY3AYfhIg",
+  authDomain:"tarek-74842.firebaseapp.com",
+  projectId:"tarek-74842",
+  storageBucket:"tarek-74842.firebasestorage.app",
+  messagingSenderId:"179196785540",
+  appId:"1:179196785540:web:d4604f645dbbcc6e5f23d1"
+});
+const auth=getAuth(app);
+const fs=initializeFirestore(app,{});
+const ref=doc(fs,"english","progress");
+let unsub=null;
+window.EN_FB={
+  /* بيقرا اللي على السيرفر، يدمجه مع اللي على الموبايل، ويكتب النتيجة: مفيش كتابة عمياء */
+  tx:fn=>runTransaction(fs,async t=>{const s=await t.get(ref);const m=JSON.parse(JSON.stringify(fn(s.exists()?s.data():null)));t.set(ref,m);return m}),
+  signIn:(e,p)=>signInWithEmailAndPassword(auth,e,p),
+  out:()=>signOut(auth)
+};
+onAuthStateChanged(auth,u=>{
+  if(unsub){unsub();unsub=null}
+  window.onAuth(u);
+  if(u)unsub=onSnapshot(ref,s=>{if(s.metadata.fromCache)return;window.onRemote(s.exists()?s.data():null)},e=>window.onSyncErr(e));
+});
+</script>
+<script>
+if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+</script>
+</body>
+</html>
