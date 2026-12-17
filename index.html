@@ -63,6 +63,14 @@ input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid 
 #tabs button.on{color:var(--acc);font-weight:700}
 #tabs .ic{font-size:20px;line-height:1.1}
 .badge{background:var(--bad);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-inline-start:3px}
+.wrow{border-top:1px solid var(--line);padding:8px 0}
+.wrow:first-child{border-top:0}
+.wl{display:flex;direction:ltr;align-items:center;gap:6px}
+.wl .en{flex:1;min-width:0;overflow-wrap:anywhere}
+.ib.sm{min-height:38px;min-width:42px;padding:4px 8px}
+.am{font-size:15px}
+.ex{font-size:13px;color:var(--mute);margin-top:2px}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:none;padding:2px 0;min-height:44px;font-weight:700;text-align:right}
 #boot{text-align:center;padding:40vh 20px 0;color:var(--mute)}
 #toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#14202e;color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90vw;text-align:center}
 </style>
@@ -89,6 +97,7 @@ input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid 
     <button type="button" data-tab="lesson"><span class="ic">📘</span>الدرس</button>
     <button type="button" data-tab="review"><span class="ic">🔁</span><span>المراجعة<span id="dueB" class="badge" hidden></span></span></button>
     <button type="button" data-tab="mine"><span class="ic">✍️</span>جملي</button>
+    <button type="button" data-tab="dict"><span class="ic">📖</span>القاموس</button>
     <button type="button" data-tab="set"><span class="ic">⚙️</span>الإعدادات</button>
   </nav>
 </div>
@@ -506,6 +515,22 @@ const D2=[
  c:[["t","Hi, I'm James. I'm the new science teacher.","أهلًا، أنا جيمس. مدرس العلوم الجديد."],["y","Nice to meet you, James. I'm Tarek, the PE teacher.","تشرفت يا جيمس. أنا طارق، مدرس التربية البدنية."],["t","How long have you worked here?","بتشتغل هنا بقالك قد إيه؟"],["y","Two years. Do you have any kids?","سنتين. عندك أطفال؟"],["t","Yes, one daughter. She's five. What do you like to do on the weekend?","أيوه، بنت واحدة. عندها ٥ سنين. بتحب تعمل إيه في الويك إند؟"],["y","I like to swim and spend time with my family.","بحب أعوم وأقضي وقت مع عيلتي."],["t","Have you ever been to the Red Sea?","عمرك رحت البحر الأحمر؟"],["y","Many times! Do you want to come with us next month?","كتير! تحب تيجي معانا الشهر الجاي؟"],["t","I'd love to. Thanks, Tarek!","ياريت. شكرًا يا طارق!"]]}
 ];
 
+/* ============ القاموس ============
+   كل مجموعة: كلمة=معنى مفصولين بـ | ؛ والأمثلة بتتجاب أوتوماتيك من جمل الدروس */
+const DICT=[
+{ic:"🏊",t:"رياضة وسباحة",w:"pool=حمام سباحة|swimming=سباحة|swim=يعوم|swimmer=سبّاح|swimming cap=بونيه سباحة|goggles=نضارة سباحة|towel=فوطة|kickboard=لوح سباحة|lane=حارة (في حمام السباحة)|length=طول (حمام السباحة)|lap=لفّة (رايح جاي)|deep end=الحتة العميقة|shallow end=الحتة الضحلة|freestyle=كرول|backstroke=ظهر|breaststroke=صدر|butterfly=فراشة|dive=غطس / ينط في المية|stroke=ضربة (في السباحة)|kick=يضرب برجله / ضربة رجل|breathe=ياخد نفس|float=يطفو|whistle=صفارة|stopwatch=ساعة إيقاف|cone=قمع|ball=كورة|net=شبكة|goal=جون / هدف|field=ملعب|court=ملعب (سلة أو تنس)|gym=جيم / صالة|sports hall=صالة ألعاب|equipment=أدوات|team=فريق|coach=مدرب|referee=حكم|player=لاعب|match=ماتش|game=لعبة / ماتش|race=سباق|competition=بطولة / مسابقة|training=تمرين|practice=تمرين / يتمرن|warm-up=إحماء|cool down=يهدى بعد التمرين|stretch=إطالة / يعمل إطالات|exercise=تمرين|fitness=لياقة|stamina=نَفَس / تحمّل|speed=سرعة|score=نتيجة / يجيب جون|point=نقطة|win=يكسب|lose=يخسر|draw=تعادل|medal=ميدالية|trophy=كاس|pass=يباصي|shoot=يشوط|throw=يرمي|catch=يمسك / يلقف|jump=ينط|run=يجري|football=كورة قدم|basketball=كرة سلة|volleyball=كرة طايرة|handball=كرة يد|tennis=تنس|uniform=لبس الرياضة|sports shoes=جزمة رياضة"},
+{ic:"🏫",t:"المدرسة والفصل",w:"school=مدرسة|class=حصة / فصل|classroom=فصل|lesson=درس|student=طالب|teacher=مدرس|principal=مدير المدرسة|coordinator=منسق|supervisor=مشرف|nurse=ممرضة|staff=المدرسين والعاملين|colleague=زميل شغل|grade=صف / درجة|schedule=جدول|timetable=جدول الحصص|break=فسحة|lunch=غدا|attendance=حضور|absent=غايب|present=حاضر|late=متأخر|on time=في الميعاد|homework=واجب|exam=امتحان|test=اختبار|report=تقرير|list=قائمة|form=استمارة|meeting=اجتماع|office=مكتب|library=مكتبة|playground=فناء / ملعب المدرسة|store room=مخزن|key=مفتاح|bell=جرس|term=ترم|trip=رحلة|event=فعالية|sports day=يوم رياضي|duty=مناوبة|rules=قواعد|behavior=سلوك / تصرفات|warning=تحذير|permission=إذن|announcement=إعلان|email=إيميل|message=رسالة|notes=ملاحظات|deadline=آخر ميعاد"},
+{ic:"🕒",t:"الوقت والأيام",w:"today=النهارده|tomorrow=بكرة|yesterday=إمبارح|morning=الصبح|afternoon=بعد الضهر|evening=بالليل (أول الليل)|night=الليل|noon=الضهر|now=دلوقتي|later=بعدين|soon=قريب|early=بدري|always=دايمًا|usually=عادةً|often=كتير / غالبًا|sometimes=ساعات|never=أبدًا|every day=كل يوم|week=أسبوع|weekend=ويك إند|month=شهر|year=سنة|minute=دقيقة|hour=ساعة|o'clock=بالظبط (للساعة)|half past=ونص|quarter past=وربع|quarter to=إلا ربع|Sunday=الأحد|Monday=الاتنين|Tuesday=التلات|Wednesday=الأربع|Thursday=الخميس|Friday=الجمعة|Saturday=السبت|next week=الأسبوع الجاي|last week=الأسبوع اللي فات|ago=من (زمان)|already=خلاص|yet=لسه|still=لسه / برضه|until=لحد|before=قبل|after=بعد|during=أثناء|summer=الصيف|winter=الشتا|holiday=إجازة"},
+{ic:"👨‍👩‍👧",t:"الناس والعيلة",w:"family=عيلة|parents=الأهل / الوالدين|mother=أم|father=أب|son=ابن|daughter=بنت (ابنة)|brother=أخ|sister=أخت|wife=زوجة|husband=زوج|kids=أطفال / عيال|child=طفل|boy=ولد|girl=بنت|friend=صاحب|classmate=زميل فصل|teammate=زميل فريق|neighbor=جار|guest=ضيف|married=متجوز|single=مش متجوز|people=ناس|everyone=الكل|someone=حد|nobody=محدش"},
+{ic:"🩹",t:"الجسم والإصابات",w:"head=راس|face=وش|eye=عين|ear=ودن|nose=مناخير|mouth=بُق|neck=رقبة|shoulder=كتف|arm=دراع|elbow=كوع|hand=إيد|finger=صباع|back=ضهر|chest=صدر|stomach=بطن / معدة|leg=رجل|knee=ركبة|ankle=كاحل|foot=قدم|hip=وسط / حوض|muscle=عضلة|hurt=يتعور / يوجع|injury=إصابة|pain=ألم|bleeding=بينزف|swollen=وارم|broken=مكسور|sick=عيان|tired=تعبان|dizzy=دايخ|fever=سخونية|first aid=إسعافات أولية|ice=تلج|bandage=رباط / شاش|doctor=دكتور|hospital=مستشفى|ambulance=إسعاف|rest=راحة"},
+{ic:"⚡",t:"أفعال مهمة",w:"need=يحتاج|want=عايز|have=عنده|get=يجيب / يوصل|go=يروح|come=ييجي|take=ياخد|bring=يجيب معاه|give=يدّي|send=يبعت|call=يتصل / يكلّم|tell=يقول لـ|say=يقول|ask=يسأل / يطلب|answer=يرد|talk=يتكلم|speak=يتكلم|listen=يسمع|hear=يسمع (يلقط الصوت)|see=يشوف|look=يبص|watch=يتفرج|know=يعرف|think=شايف / يفتكر|understand=يفهم|remember=يفتكر|forget=ينسى|start=يبدأ|finish=يخلّص|stop=يوقف|wait=يستنى|help=يساعد|try=يحاول / يجرب|use=يستخدم|check=يشيّك / يراجع|change=يغيّر|move=ينقل / يتحرك|book=يحجز|cancel=يلغي|postpone=يأجّل|arrive=يوصل|leave=يمشي / يسيب|stay=يفضل / يقعد|meet=يقابل|join=ينضم / يشارك|choose=يختار|explain=يشرح|show=يوري|teach=يدرّس|learn=يتعلم|improve=يتحسن / يحسّن|agree=يوافق|suggest=يقترح|decide=يقرر|prepare=يجهّز|organize=ينظّم|encourage=يشجّع|apologize=يعتذر|worry=يقلق|feel=يحس|fall=يقع|push=يزق|pull=يشد"},
+{ic:"🎨",t:"الوصف والإحساس",w:"good=كويس|bad=وحش|great=جامد / ممتاز|excellent=ممتاز|fine=كويس / تمام|okay=تمام|happy=مبسوط|sad=زعلان|angry=متضايق|worried=قلقان|afraid=خايف|nervous=متوتر|confident=واثق|proud=فخور|busy=مشغول|free=فاضي|ready=جاهز|hungry=جعان|thirsty=عطشان|easy=سهل|difficult=صعب|hard=صعب / جامد|important=مهم|urgent=مستعجل|serious=خطير / جد|dangerous=خطر|safe=آمن|careful=واخد باله|quiet=هادي|loud=صوته عالي|fast=سريع|slow=بطيء|strong=قوي|weak=ضعيف|hot=حر / سخن|cold=برد / بارد|wet=مبلول|dry=ناشف|clean=نضيف|dirty=وسخ|big=كبير|small=صغير|long=طويل|short=قصير|new=جديد|old=قديم / كبير في السن|young=صغير في السن|active=نشيط|lazy=كسلان|polite=مؤدب|rude=قليل الأدب|fun=ممتع|boring=ممل|amazing=تحفة|delicious=حلو (أكل)|full=مليان / شبعان|empty=فاضي (مش مليان)"},
+{ic:"🔗",t:"كلمات الربط والأسئلة",w:"and=و|but=بس / لكن|or=أو / ولا|so=فـ / علشان كده|because=علشان|if=لو|when=لما / إمتى|then=وبعدين|after that=بعد كده|first=الأول|finally=وفي الآخر|also=كمان|too=كمان / أوي|maybe=يمكن|really=بجد / أوي|actually=في الحقيقة|anyway=على العموم|instead=بدل كده|however=لكن (رسمي)|for example=مثلًا|by the way=على فكرة|to be honest=بصراحة|of course=طبعًا|exactly=بالظبط|almost=تقريبًا|only=بس / فقط|just=بس / لسه|what=إيه|where=فين|who=مين|why=ليه|how=إزاي|how many=كام (عدد)|how much=بكام / قد إيه|how long=قد إيه (مدة)|which=أنهي|whose=بتاع مين"},
+{ic:"👪",t:"أولياء الأمور والتقارير",w:"progress=تقدّم|improving=بيتحسن|doing well=ماشي كويس|effort=مجهود|attitude=أسلوب / طريقة تعامل|talented=موهوب|hardworking=مجتهد|confidence=ثقة في النفس|concern=قلق / ملاحظة|issue=مشكلة|support=يدعم / دعم|advice=نصيحة|appointment=ميعاد|feedback=رأي / ملاحظات|result=نتيجة|grades=درجات|level=مستوى|achievement=إنجاز|strength=نقطة قوة|weakness=نقطة ضعف|follow up=يتابع|reminder=تذكير|consent form=استمارة موافقة|pick up=ياخد (من المدرسة)|drop off=يوصّل (للمدرسة)"}
+];
+/* الأفعال وماضيها: فعل|الماضي|المعنى */
+const IRR="go|went|يروح;come|came|ييجي;have|had|عنده;get|got|يجيب / يوصل;take|took|ياخد;give|gave|يدّي;see|saw|يشوف;say|said|يقول;tell|told|يقول لـ;make|made|يعمل;do|did|يعمل;know|knew|يعرف;think|thought|يفتكر / شايف;bring|brought|يجيب معاه;buy|bought|يشتري;teach|taught|يدرّس;find|found|يلاقي;leave|left|يمشي / يسيب;meet|met|يقابل;send|sent|يبعت;spend|spent|يقضي (وقت);feel|felt|يحس;keep|kept|يفضل / يحافظ;sleep|slept|ينام;lose|lost|يخسر;win|won|يكسب;run|ran|يجري;swim|swam|يعوم;begin|began|يبدأ;drink|drank|يشرب;eat|ate|ياكل;fall|fell|يقع;forget|forgot|ينسى;hurt|hurt|يتعور;put|put|يحط;read|read|يقرا;write|wrote|يكتب;speak|spoke|يتكلم;understand|understood|يفهم;choose|chose|يختار;throw|threw|يرمي;break|broke|يكسر;wear|wore|يلبس;catch|caught|يمسك".split(";").map(r=>r.split("|"));
+
 /* ============ نطق المستوى 2 بحروف عربي ============
    قاموس كلمة بكلمة، والجملة بتتركب منه. the = ذي قبل صوت حرف علة، وذا غير كده. */
 const PRON={};
@@ -513,6 +538,9 @@ const PRON={};
   .split("|").forEach(p=>{const i=p.indexOf(":");PRON[p.slice(0,i)]=p.slice(i+1)});
 /* كلمات الأسابيع 5–8 */
 ("3:ثري|5:فايف|adam:آدم|adam's:آدمز|advance:أدفانس|ago:أجو|ahly:أهلي|al:إل|alexandria:أليكساندريا|allowed:ألاود|amazing:أميزينج|aren't:آرنت|arms:آرمز|as:آز|attach:أتاتش|attached:أتاتشت|available:أفيلابل|backstroke:باك ستروك|ball:بول|beach:بيتش|beautiful:بيوتيفول|behind:بيهايند|bend:بيند|big:بيج|blow:بلو|blue:بلو|body:بودي|boring:بورينج|both:بوث|breaststroke:بريست ستروك|breath:بريث|breathe:بريذ|building:بيلدينج|bye:باي|cairo:كايرو|calling:كولينج|calm:كام|cap:كاب|careful:كيرفول|carefully:كيرفولي|child:تشايلد|circle:سيركل|classroom:كلاس روم|clothes:كلوذز|coffee:كوفي|cone:كون|cooking:كوكينج|cool:كول|dahab:دهب|daughter:دوتر|days:ديز|deal:ديل|dear:دير|deep:ديب|deeper:ديبر|delicious:ديليشس|desert:ديزرت|dive:دايف|down:داون|each:إيتش|easy:إيزي|effort:إيفورت|egypt:إيجيبت|egyptian:إيجيبشن|el:إل|elbow:إلبو|enjoy:إنجوي|enjoyed:إنجويد|europe:يوروب|exams:إجزامز|explaining:إكسبليننج|eyes:آيز|fair:فير|fall:فول|far:فار|fast:فاست|faster:فاستر|favorite:فيفوريت|felt:فيلت|find:فايند|fish:فيش|floor:فلور|focus:فوكس|foot:فوت|forward:فوروورد|freestyle:فري ستايل|fridays:فرايدايز|friendly:فريندلي|friends:فريندز|front:فرونت|game:جيم|getting:جيتينج|give:جيف|goal:جول|goggles:جوجلز|group:جروب|groups:جروبس|half:هاف|hand:هاند|handball:هاند بول|hands:هاندز|happens:هابنز|harder:هاردر|head:هيد|high:هاي|hiking:هايكينج|hips:هيبس|hold:هولد|holding:هولدينج|holiday:هوليداي|honest:أونيست|how's:هاوز|hungry:هانجري|i'd:آيد|isn't:إزنت|james:جيمس|job:جوب|jump:جامب|keep:كيب|kick:كيك|kickboard:كيك بورد|kickboards:كيك بوردز|kicking:كيكينج|kids:كيدز|kind:كايند|knees:نيز|koshari:كشري|laila:ليلى|lap:لاب|laps:لابس|later:ليتر|left:ليفت|legs:ليجز|length:لينث|lengths:لينثس|like:لايك|line:لاين|listened:ليسند|lives:ليفز|longer:لونجر|losing:لوزينج|loves:لافز|luxor:لاكسور|married:ماريد|middle:ميدل|money:ماني|mother's:ماذرز|moved:موفد|movement:موفمنت|museum:ميوزيام|near:نير|never:نيفر|nothing:ناثينج|off:أوف|office:أوفيس|omar's:عمرز|other:أذر|out:آوت|over:أوفر|padel:بادل|pass:باس|pe:بي إي|places:بليسيز|player:بلاير|players:بلايرز|playing:بلايينج|plays:بلايز|points:بوينتس|prefers:بريفيرز|principal's:برينسيبالز|push:بوش|pushed:بوشت|pushing:بوشينج|puts:بوتس|pyramids:بيراميدز|quarter:كوارتر|questions:كويستشنز|quick:كويك|quickly:كويكلي|quiet:كوايت|rain:رين|reach:ريتش|red:ريد|regards:ريجاردز|relax:ريلاكس|reminder:ريمايندر|replies:ريبلايز|reply:ريبلاي|respect:ريسبكت|rest:ريست|restaurant:ريستورانت|rope:روب|rules:رولز|run:ران|same:سيم|saturday's:ساتردايز|say:سيه|science:سايانس|sea:سي|second:سيكند|sending:سيندينج|shake:شيك|shall:شال|sharm:شرم|sheikh:شيخ|shoot:شوت|shot:شوت|side:سايد|sides:سايدز|slippery:سليبري|slower:سلوَر|slowly:سلولي|someone:سام وان|sons:سانز|spend:سبيند|spicy:سبايسي|spring:سبرينج|stay:ستاي|still:ستيل|straight:ستريت|stretch:ستريتش|strokes:ستروكس|summer:سامر|support:سابورت|takes:تيكس|talking:توكينج|tea:تي|team's:تيمز|teammate:تيم ميت|teammates:تيم ميتس|teamwork:تيم ورك|things:ثينجز|tomorrow's:توموروز|touch:تاتش|towel:تاول|travel:ترافل|traveling:ترافلينج|tried:ترايد|trip:تريب|trouble:ترابل|true:ترو|tuesday:تيوزداي|turn:ترن|twentieth:توينتييث|under:أندر|urgent:إرجنت|us:أس|used:يوزد|visit:فيزيت|walking:ووكينج|wall:وول|wanted:وونتد|wants:وونتس|warning:وورنينج|watch:ووتش|watching:ووتشينج|way:وي|wearing:ويرينج|which:ويتش|while:وايل|win:وين|wins:وينز|winter:وينتر|without:ويذاوت|worked:ووركت|writing:رايتينج|years:ييرز|you'll:يول|you've:يوف")
+  .split("|").forEach(p=>{const i=p.indexOf(":");PRON[p.slice(0,i)]=p.slice(i+1)});
+/* كلمات القاموس والأفعال */
+("achievement:أتشيفمنت|active:أكتيف|actually:أكتشوالي|aid:إيد|ambulance:آمبيولانس|angry:آنجري|announcement:أناونسمنت|anyway:إني وي|apologize:أبولوجايز|arm:آرم|ate:إيت|attend:أتيند|attitude:آتيتيود|bad:باد|bandage:بانديدج|began:بيجان|begin:بيجين|bleeding:بليدينج|bought:بوت|broke:بروك|broken:بروكن|brother:براذر|brought:بروت|butterfly:باترفلاي|catch:كاتش|caught:كوت|chest:تشيست|chose:تشوز|clean:كلين|colleague:كوليج|compete:كومبيت|concern:كونسيرن|confidence:كونفيدنس|consent:كونسينت|court:كورت|deadline:ديد لاين|decide:ديسايد|dirty:ديرتي|dizzy:ديزي|draw:درو|drop:دروب|dry:دراي|duty:ديوتي|ear:إير|empty:إمبتي|ends:إندز|english:إنجليش|event:إيفنت|exam:إجزام|example:إجزامبل|excuse:إكسكيوز|eye:آي|face:فيس|father:فاذر|feedback:فيدباك|feel:فيل|fever:فيفر|finger:فينجر|fitness:فيتنس|float:فلوت|forgot:فورجوت|found:فاوند|friend:فريند|full:فول|girl:جيرل|guest:جيست|hardworking:هارد ووركينج|hip:هيب|homework:هوم ورك|hospital:هوسبيتال|however:هاو إيفر|husband:هازباند|ice:آيس|improve:إمبروف|injury:إنجري|issue:إيشو|kept:كيبت|knew:نيو|lane:لين|lazy:ليزي|learn:ليرن|leg:ليج|lesson:ليسن|level:ليفل|lose:لوز|lost:لوست|loud:لاود|made:ميد|medal:ميدال|mouth:ماوث|muscle:ماسل|must:ماست|neck:نيك|neighbor:نيبور|nervous:نيرفس|net:نيت|nobody:نو بودي|nose:نوز|pain:بين|past:باست|people:بيبول|permission:بيرميشن|pick:بيك|polite:بولايت|postpone:بوستبون|present:بريزنت|progress:بروجريس|pull:بول|remember:ريممبر|repeat:ريبيت|rude:رود|sad:ساد|safe:سيف|said:سيد|score:سكور|shoulder:شولدر|show:شو|single:سينجل|sister:سيستر|slept:سليبت|slow:سلو|soon:سون|spent:سبينت|spoke:سبوك|staff:ستاف|stomach:ستوماك|stopwatch:ستوب ووتش|strength:سترينث|stroke:ستروك|strong:سترونج|supervisor:سوبرفايزر|swimmer:سويمر|swollen:سوولن|talented:تالنتد|taught:توت|teach:تيتش|tennis:تينس|thirsty:ثيرستي|thought:ثوت|threw:ثرو|throw:ثرو|timetable:تايم تيبل|trophy:تروفي|usually:يوجوالي|volleyball:فولي بول|weak:ويك|weakness:ويكنس|whose:هوز|wife:وايف|wore:وور")
   .split("|").forEach(p=>{const i=p.indexOf(":");PRON[p.slice(0,i)]=p.slice(i+1)});
 /* بيرجّع null لو فيه كلمة مش في القاموس (الاختبار بيتأكد إن ده مبيحصلش) */
 function pron(en){
@@ -557,6 +585,43 @@ function srs2(x){return (x.ex||[]).map(v=>[v[0],v[1]]).concat(x.tr.map(v=>[v[1],
 D2.forEach(x=>srs2(x).forEach(s=>{const id=hid(s[0]);if(!LIB[id])LIB[id]={e:s[0],p:pron(s[0])||"",a:s[1],lv:2}}));
 /* النطق تحت الجملة في المستوى 2 (إلا لو اخترت «مستخبي» من الإعدادات) */
 function prDiv(en){if(P.set.pr==="none")return "";const p=pron(en);return p?`<div class="pr">${esc(p)}</div>`:""}
+
+/* ============ القاموس: الفهرس ============
+   كلمات القاموس والأفعال بتدخل LIB (w:1 كلمة، w:2 فعل وماضيه) علشان ⭐ يضيفها للمراجعة.
+   SENT = كل جمل الدروس من غير تكرار، للبحث. */
+const NA=s=>String(s).toLowerCase().replace(/[ً-ْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const WORDS=[];
+DICT.forEach((g,gi)=>g.w.split("|").forEach(x=>{
+  const i=x.indexOf("="),en=x.slice(0,i),ar=x.slice(i+1),id=hid(en);
+  WORDS.push({en:en,ar:ar,id:id,g:gi,ne:en.toLowerCase(),na:NA(ar)});
+  if(!LIB[id])LIB[id]={e:en,p:pron(en)||"",a:ar,w:1};
+}));
+/* أفعال الحرفين فيها بيتكتبوا بالعربي زي بعض، فبنوضّح الفرق (والـ 🔊 هو المرجع) */
+const VPR={"read, read":"ريد، ريد (التانية بتتنطق زي red)","eat, ate":"إيت، إيت (التانية بتتنطق زي eight)",
+  "give, gave":"جِف، جيف","meet, met":"ميت، مِت","run, ran":"رَن، ران","choose, chose":"تشووز، تشوز","throw, threw":"ثرو، ثروو"};
+const VERBS=IRR.map(r=>{
+  const e=r[0]+", "+r[1],id=hid(e),p=VPR[e]||pron(e)||"";
+  if(!LIB[id])LIB[id]={e:e,p:p,a:r[2],w:2};
+  return {b:r[0],ps:r[1],e:e,p:p,ar:r[2],id:id,ne:(r[0]+" "+r[1]).toLowerCase(),na:NA(r[2])};
+});
+const SENT=[],SEEN={};
+function addSent(e,a,p,lv,n){
+  e=String(e).trim();const k=e.toLowerCase();if(!e||SEEN[k])return;SEEN[k]=1;
+  const id=hid(e);
+  if(!LIB[id]){LIB[id]={e:e,p:p||pron(e)||"",a:a};if(lv===2)LIB[id].lv=2}
+  const wk=Math.floor(n/6)+1,dy=n%6+1;
+  SENT.push({e:e,a:a,id:id,lv:lv,n:n,src:(lv===2?"م٢":"م١")+" · أسبوع "+wk+" · يوم "+dy,ne:k.replace(/[’‘]/g,"'"),na:NA(a)});
+}
+D2.forEach((x,n)=>{
+  (x.ex||[]).forEach(v=>addSent(v[0],v[1],"",2,n));
+  (x.g||[]).forEach(v=>addSent(v[0],v[1],"",2,n));
+  (x.tr||[]).forEach(v=>addSent(v[1],v[0],"",2,n));
+  (x.c||[]).forEach(v=>addSent(v[1],v[2],"",2,n));
+});
+D.forEach((x,n)=>{
+  x.s.forEach(s=>addSent(s[0],s[2],s[1],1,n));
+  (x.d||[]).forEach(d=>{addSent(d.q,String(d.qa).replace(/^\([^)]*\)\s*/,""),"",1,n);addSent(d.o[0],d.oa,"",1,n)});
+});
 
 /* ============ الحفظ ============
    P = {done:{يوم:1}, dates:[أيام التمرين], srs:{id:{b,due,t}}, mine:{id:{e,a,p,t,del}}, set:{pr,t}}
@@ -697,13 +762,14 @@ function badge(){const n=dueIds().length,b=$("dueB");b.hidden=!n;b.textContent=n
 function draw(){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===TAB));
   badge();
-  if(TAB==="review")renderReview();else if(TAB==="mine")renderMine();else if(TAB==="set")renderSet();else renderLesson();
+  if(TAB==="review")renderReview();else if(TAB==="mine")renderMine();else if(TAB==="dict")renderDict();else if(TAB==="set")renderSet();else renderLesson();
 }
 /* بعد ما الداتا تيجي من جهاز تاني: نحدّث من غير ما نمسح اللي أنت بتعمله */
 function refresh(){
   if($("app").hidden)return;badge();
   if(TAB==="lesson"){const h=$("hdr");if(h)h.outerHTML=LV===2?hdr2HTML():hdrHTML();const b=$("dueBox");if(b)b.outerHTML=dueHTML();if(LV===2)updateDone2();else updateDone()}
   else if(TAB==="mine"){const l=$("mList");if(l)l.innerHTML=mineList()}
+  else if(TAB==="dict"){const r=$("dres");if(r)r.innerHTML=dictRes()}
   else if(TAB==="set")renderSet();
   else if(TAB==="review"&&(!RV||RV.end))renderReview();
 }
@@ -1002,7 +1068,8 @@ function newCard(){
   /* جمل المستوى 2 أغلبها "قولها بالإنجليزي"، لأن الهدف الكلام */
   const it=item(c.id),mode=Math.random()<(it.lv===2||it.mine?.25:.5)?"listen":"recall";
   let opts=null;
-  if(mode==="listen"){const pool=shuffle([...new Set(allItems().map(o=>o.a).filter(a=>a!==it.a))]).slice(0,2);opts=shuffle([it.a].concat(pool))}
+  /* الاختيارات من نفس النوع: كلمة مع كلمات، وجملة مع جمل */
+  if(mode==="listen"){const pool=shuffle([...new Set(allItems().filter(o=>(o.w||0)===(it.w||0)).map(o=>o.a).filter(a=>a!==it.a))]).slice(0,2);opts=shuffle([it.a].concat(pool))}
   RV.c={id:c.id,re:c.re,mode:mode,opts:opts,ans:-1,rev:false,pr:false};
 }
 function autoSay(){if(TAB==="review"&&RV&&RV.c&&RV.c.mode==="listen"&&RV.c.ans<0){const it=item(RV.c.id);if(it)say(it.e)}}
@@ -1047,9 +1114,9 @@ function renderReview(){
     $("view").innerHTML=h;return;
   }
   const c=RV.c,it=item(c.id),tot=RV.q.length;
-  h+=`<div class="ar">جملة ${RV.i+1} من ${tot}${c.re?" · (تاني مرة)":""}</div><div class="bar"><i style="width:${RV.i/tot*100}%"></i></div>`;
+  h+=`<div class="ar">${RV.i+1} من ${tot}${c.re?" · (تاني مرة)":""}</div><div class="bar"><i style="width:${RV.i/tot*100}%"></i></div>`;
   if(c.mode==="listen"){
-    h+=`<div class="card"><div class="ar">اسمع الجملة واختار معناها:</div>
+    h+=`<div class="card"><div class="ar">${it.w===1?"اسمع الكلمة واختار معناها:":it.w===2?"اسمع الفعل وماضيه واختار معناه:":"اسمع الجملة واختار معناها:"}</div>
     <div class="row"><button type="button" class="ib" data-say="${esc(it.e)}">🔊 اسمع</button><button type="button" class="ib" data-slow="${esc(it.e)}">🐢 بطيء</button></div>
     ${c.opts.map((a,j)=>{const cls=c.ans<0?"":a===it.a?"ok":j===c.ans?"bad":"";return `<button type="button" class="opt aro ${cls}" onclick="rvAns(${j})" ${c.ans>-1?"disabled":""}>${esc(a)}</button>`}).join("")}`;
     if(c.ans>-1){
@@ -1059,7 +1126,7 @@ function renderReview(){
       <button type="button" class="done-btn" onclick="rvNext()">التالي ←</button>`;
     }else h+=`</div>`;
   }else{
-    h+=`<div class="card"><div class="ar">قول الجملة دي بالإنجليزي:</div><div class="big" style="margin:6px 0">${esc(it.a)}</div>
+    h+=`<div class="card"><div class="ar">${it.w===1?"قول الكلمة دي بالإنجليزي:":it.w===2?"قول الفعل ده وماضيه بالإنجليزي:":"قول الجملة دي بالإنجليزي:"}</div><div class="big" style="margin:6px 0">${esc(it.a)}</div>
     <div class="row"><button type="button" class="ib" data-mic="${esc(it.e)}" data-rid="rvm">🎤 قولها</button>${c.rev?"":`<button type="button" class="ib" onclick="rvReveal()">👁 اكشف</button>`}</div>
     <div class="res" id="rvm">${micRes("rvm")}</div>`;
     if(c.rev){
@@ -1069,6 +1136,85 @@ function renderReview(){
     }else h+=`<div class="ar" style="margin-top:6px">فكّر فيها الأول، وبعدين اكشف وقارن.</div></div>`;
   }
   $("view").innerHTML=h;
+}
+
+/* ============ القاموس ============ */
+let DQ="",DQT=null;const DOPEN={};
+function renderDict(){
+  $("view").innerHTML=`<h1>📖 القاموس</h1>
+  <div class="ar">${WORDS.length} كلمة مهمة و${VERBS.length} فعل وماضيه، والبحث بيدوّر كمان في ${SENT.length} جملة من الدروس. اضغط ⭐ علشان تضيف أي حاجة للمراجعة.</div>
+  <input id="dq" type="search" dir="auto" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="بحث" placeholder="دوّر بالعربي أو بالإنجليزي، مثلًا: مشغول" value="${esc(DQ)}" style="margin-top:10px">
+  <div id="dres">${dictRes()}</div>`;
+  const i=$("dq");
+  i.addEventListener("input",()=>{clearTimeout(DQT);DQT=setTimeout(()=>{DQ=i.value;const r=$("dres");if(r)r.innerHTML=dictRes()},150)});
+  i.addEventListener("keydown",e=>{if(e.key==="Enter")i.blur()});
+}
+function starBtn(id){const s=!!P.srs[id];return `<button type="button" class="ib sm" data-st="${id}" onclick="star('${id}')" aria-label="${s?"في المراجعة":"ضيف للمراجعة"}">${s?"✅":"⭐"}</button>`}
+function sayBtn(e){return `<button type="button" class="ib sm" data-say="${esc(e)}" aria-label="اسمع">🔊</button>`}
+function pDiv(p){return p&&P.set.pr!=="none"?`<div class="pr">${esc(p)}</div>`:""}
+/* مثال للكلمة: أقصر جملة من الدروس فيها الكلمة (بيتحسب مرة واحدة لما تفتح المجموعة) */
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function wordEx(w){
+  if(w.ex===undefined){
+    const re=new RegExp("(^|[^a-z'])"+reEsc(w.ne)+"($|[^a-z'])");let b=null;
+    SENT.forEach(s=>{if(s.e.length>w.en.length+3&&re.test(s.ne)&&(!b||s.e.length<b.e.length))b=s});
+    w.ex=b;
+  }
+  return w.ex;
+}
+function wRow(w){
+  const x=wordEx(w);
+  return `<div class="wrow"><div class="wl"><span class="en">${esc(w.en)}</span>${sayBtn(w.en)}${starBtn(w.id)}</div>
+  ${pDiv(LIB[w.id]&&LIB[w.id].p)}<div class="am">${esc(w.ar)}</div>
+  ${x?`<div class="ex"><button type="button" class="lnk" style="padding:0" data-say="${esc(x.e)}" aria-label="اسمع المثال">🔊</button> مثال: <span class="ltr">${esc(x.e)}</span> — ${esc(x.a)}</div>`:""}</div>`;
+}
+function vRow(v){
+  return `<div class="wrow"><div class="wl"><span class="en">${esc(v.b)} → ${esc(v.ps)}</span>${sayBtn(v.e)}${starBtn(v.id)}</div>${pDiv(v.p)}<div class="am">${esc(v.ar)}</div></div>`;
+}
+function sRow(s){
+  const it=LIB[s.id];
+  return `<div class="wrow"><div class="wl"><span class="en" style="font-size:16px">${esc(s.e)}</span>${sayBtn(s.e)}${starBtn(s.id)}</div>
+  ${pDiv(it&&it.p)}<div class="am">${esc(s.a)}</div>
+  <button type="button" class="lnk" onclick="openDay(${s.lv},${s.n})">📘 ${esc(s.src)}</button></div>`;
+}
+function grpHTML(){
+  const one=(k,ic,t,n,body)=>`<div class="card"><button type="button" class="gh" onclick="gTog('${k}')" aria-expanded="${DOPEN[k]?"true":"false"}"><span>${ic} ${esc(t)}</span><span class="ar">${n} ${DOPEN[k]?"▲":"▼"}</span></button>${DOPEN[k]?`<div>${body()}</div>`:""}</div>`;
+  return DICT.map((g,gi)=>{const ws=WORDS.filter(w=>w.g===gi);return one(gi,g.ic,g.t,ws.length,()=>ws.map(wRow).join(""))}).join("")
+    +one("v","🔄","الأفعال وماضيها (go → went)",VERBS.length,()=>VERBS.map(vRow).join(""));
+}
+function gTog(k){DOPEN[k]=!DOPEN[k];const r=$("dres");if(r)r.innerHTML=dictRes()}
+function dictRes(){
+  const q=DQ.trim().replace(/\s+/g," ");
+  if(!q)return grpHTML();
+  if(q.length<2)return `<div class="ar" style="text-align:center;margin-top:14px">اكتب حرفين على الأقل.</div>`;
+  const isAr=/[؀-ۿ]/.test(q),nq=isAr?NA(q):q.toLowerCase().replace(/[’‘]/g,"'");
+  const re=isAr?null:new RegExp("(^|[^a-z'])"+reEsc(nq));
+  const hit=x=>isAr?x.na.indexOf(nq)>-1:re.test(x.ne);
+  /* الأقرب الأول: مطابقة كاملة، وبعدين اللي بيبدأ بيها، وبعدين الباقي */
+  const rank=x=>{const f=isAr?x.na:x.ne;if(f===nq||(isAr&&f.split(/[\/()،,]/).some(p=>p.trim()===nq)))return 0;return f.indexOf(nq)===0?1:2};
+  const ws=WORDS.filter(hit).map(w=>({k:"w",x:w})).concat(VERBS.filter(hit).map(v=>({k:"v",x:v})))
+    .sort((a,b)=>rank(a.x)-rank(b.x)||a.x.ne.length-b.x.ne.length);
+  const ss=SENT.filter(hit).sort((a,b)=>a.e.length-b.e.length);
+  if(!ws.length&&!ss.length)return `<div class="card">مفيش نتيجة لـ «${esc(q)}».<div class="ar">جرّب كلمة تانية أو جزء من الكلمة. ولو محتاجها، ضيفها في ✍️ جملي.</div></div>`;
+  let h="";
+  if(ws.length)h+=`<h3>كلمات (${ws.length})</h3><div class="card">${ws.slice(0,30).map(o=>o.k==="w"?wRow(o.x):vRow(o.x)).join("")}</div>`;
+  if(ss.length)h+=`<h3>جمل من الدروس (${ss.length})</h3><div class="card">${ss.slice(0,50).map(sRow).join("")}</div>${ss.length>50?`<div class="ar" style="text-align:center">بيظهر أقصر 50 جملة بس. اكتب كلمة أكتر علشان تقرّب البحث.</div>`:""}`;
+  return h;
+}
+/* ⭐ = يدخل المراجعة من النهارده. مبيغيّرش حاجة لو موجود بالفعل */
+function star(id){
+  if(!item(id))return;
+  if(P.srs[id]){toast("موجودة في المراجعة بالفعل");return}
+  P.srs[id]={b:0,due:today(),t:Date.now()};save();badge();
+  document.querySelectorAll('[data-st="'+id+'"]').forEach(b=>{b.textContent="✅";b.setAttribute("aria-label","في المراجعة")});
+  toast("⭐ اتضافت للمراجعة، هتلاقيها في 🔁 النهارده");
+}
+/* يفتح يوم الدرس اللي فيه الجملة */
+function openDay(lv,n){
+  LV=lv;try{localStorage.setItem("english_lv",String(lv))}catch(e){}
+  if(lv===2)cur2=n;else cur=n;
+  for(const k in MICR)delete MICR[k];
+  go("lesson");
 }
 
 /* ============ جملي ============ */
@@ -1138,7 +1284,7 @@ function renderSet(){
     ٣) لو لسه مش شغال من أيقونة الشاشة الرئيسية، افتح التطبيق من Safari. كل الحاجات التانية بتشتغل عادي من غير المايك.</div></div>
   <div class="card"><b>📅 أيام التمرين</b><div class="ar">${P.dates.length} يوم${P.dates.length?" · آخر يوم: "+esc(P.dates[P.dates.length-1]):""}</div></div>
   <button type="button" class="btn2" id="outBtn" onclick="signOutTap()">${OUTARM?"متأكد؟ اضغط تاني":"تسجيل الخروج"}</button>
-  <div class="ar" style="text-align:center;margin-top:12px">English v2 · 2026-12-17</div>`;
+  <div class="ar" style="text-align:center;margin-top:12px">English v3 · 2026-12-18</div>`;
 }
 function setPr(v){P.set={pr:v,t:Date.now()};save();renderSet()}
 function signOutTap(){
