@@ -70,6 +70,7 @@ input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid 
 .ib.sm{min-height:38px;min-width:42px;padding:4px 8px}
 .am{font-size:15px}
 .ex{font-size:13px;color:var(--mute);margin-top:2px}
+.seg4 button{flex:1 1 20%;padding:8px 4px}
 .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:none;padding:2px 0;min-height:44px;font-weight:700;text-align:right}
 #boot{text-align:center;padding:40vh 20px 0;color:var(--mute)}
 #toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#14202e;color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90vw;text-align:center}
@@ -95,6 +96,7 @@ input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid 
   <div class="wrap"><div id="syncWarn"></div><div id="view"></div></div>
   <nav id="tabs">
     <button type="button" data-tab="lesson"><span class="ic">📘</span>الدرس</button>
+    <button type="button" data-tab="intro"><span class="ic">🙋</span>عرّف نفسك</button>
     <button type="button" data-tab="review"><span class="ic">🔁</span><span>المراجعة<span id="dueB" class="badge" hidden></span></span></button>
     <button type="button" data-tab="mine"><span class="ic">✍️</span>جملي</button>
     <button type="button" data-tab="dict"><span class="ic">📖</span>القاموس</button>
@@ -542,6 +544,9 @@ const PRON={};
 /* كلمات القاموس والأفعال */
 ("achievement:أتشيفمنت|active:أكتيف|actually:أكتشوالي|aid:إيد|ambulance:آمبيولانس|angry:آنجري|announcement:أناونسمنت|anyway:إني وي|apologize:أبولوجايز|arm:آرم|ate:إيت|attend:أتيند|attitude:آتيتيود|bad:باد|bandage:بانديدج|began:بيجان|begin:بيجين|bleeding:بليدينج|bought:بوت|broke:بروك|broken:بروكن|brother:براذر|brought:بروت|butterfly:باترفلاي|catch:كاتش|caught:كوت|chest:تشيست|chose:تشوز|clean:كلين|colleague:كوليج|compete:كومبيت|concern:كونسيرن|confidence:كونفيدنس|consent:كونسينت|court:كورت|deadline:ديد لاين|decide:ديسايد|dirty:ديرتي|dizzy:ديزي|draw:درو|drop:دروب|dry:دراي|duty:ديوتي|ear:إير|empty:إمبتي|ends:إندز|english:إنجليش|event:إيفنت|exam:إجزام|example:إجزامبل|excuse:إكسكيوز|eye:آي|face:فيس|father:فاذر|feedback:فيدباك|feel:فيل|fever:فيفر|finger:فينجر|fitness:فيتنس|float:فلوت|forgot:فورجوت|found:فاوند|friend:فريند|full:فول|girl:جيرل|guest:جيست|hardworking:هارد ووركينج|hip:هيب|homework:هوم ورك|hospital:هوسبيتال|however:هاو إيفر|husband:هازباند|ice:آيس|improve:إمبروف|injury:إنجري|issue:إيشو|kept:كيبت|knew:نيو|lane:لين|lazy:ليزي|learn:ليرن|leg:ليج|lesson:ليسن|level:ليفل|lose:لوز|lost:لوست|loud:لاود|made:ميد|medal:ميدال|mouth:ماوث|muscle:ماسل|must:ماست|neck:نيك|neighbor:نيبور|nervous:نيرفس|net:نيت|nobody:نو بودي|nose:نوز|pain:بين|past:باست|people:بيبول|permission:بيرميشن|pick:بيك|polite:بولايت|postpone:بوستبون|present:بريزنت|progress:بروجريس|pull:بول|remember:ريممبر|repeat:ريبيت|rude:رود|sad:ساد|safe:سيف|said:سيد|score:سكور|shoulder:شولدر|show:شو|single:سينجل|sister:سيستر|slept:سليبت|slow:سلو|soon:سون|spent:سبينت|spoke:سبوك|staff:ستاف|stomach:ستوماك|stopwatch:ستوب ووتش|strength:سترينث|stroke:ستروك|strong:سترونج|supervisor:سوبرفايزر|swimmer:سويمر|swollen:سوولن|talented:تالنتد|taught:توت|teach:تيتش|tennis:تينس|thirsty:ثيرستي|thought:ثوت|threw:ثرو|throw:ثرو|timetable:تايم تيبل|trophy:تروفي|usually:يوجوالي|volleyball:فولي بول|weak:ويك|weakness:ويكنس|whose:هوز|wife:وايف|wore:وور")
   .split("|").forEach(p=>{const i=p.indexOf(":");PRON[p.slice(0,i)]=p.slice(i+1)});
+/* كلمات «عرّف نفسك» */
+("2015:تونتي فيفتين|advanced:أدفانسد|ages:إيدجيز|am:آم|beginners:بيجينرز|city:سيتي|coaching:كوتشينج|confidently:كونفيدنتلي|currently:كارنتلي|delta:دلتا|especially:إسبيشالي|experience:إكسبيريانس|having:هافينج|interesting:إنترستينج|international:إنترناشونال|introduce:إنترودوس|keeping:كيبينج|kinds:كايندز|learning:ليرنينج|levels:ليفلز|live:ليف|living:ليفينج|motivating:موتيفيتينج|myself:ماي سيلف|name:نيم|names:نيمز|nile:نايل|riyadh:رياض|seeing:سيينج|sharqia:شرقية|since:سينس|son's:سانز|speaking:سبيكينج|spending:سبيندينج|step:ستيب|teaching:تيتشينج|trying:ترايينج|we've:ويف|working:وركينج")
+  .split("|").forEach(p=>{const i=p.indexOf(":");PRON[p.slice(0,i)]=p.slice(i+1)});
 /* بيرجّع null لو فيه كلمة مش في القاموس (الاختبار بيتأكد إن ده مبيحصلش) */
 function pron(en){
   const tk=String(en).replace(/[’‘]/g,"'").match(/[A-Za-z0-9']+|[,.?!]/g)||[];
@@ -622,6 +627,125 @@ D.forEach((x,n)=>{
   x.s.forEach(s=>addSent(s[0],s[2],s[1],1,n));
   (x.d||[]).forEach(d=>{addSent(d.q,String(d.qa).replace(/^\([^)]*\)\s*/,""),"",1,n);addSent(d.o[0],d.oa,"",1,n)});
 });
+
+/* ============ عرّف نفسك: المحتوى ============
+   بمعلومات طارق: مدرس تربية بدنية وسباحة في مدرسة دولي في الرياض، بيدرّس من 5 سنين،
+   بيدرّب سباحة من 2015، من الشرقية في مصر، متجوز وعنده ولد. */
+const INTRO={
+ blocks:[
+  {ic:"👋",t:"البداية والاسم",s:[
+   ["Hi, I'm Tarek.","أهلًا، أنا طارق."],
+   ["Nice to meet you.","اتشرفت بمعرفتك."],
+   ["Let me introduce myself.","اسمحلي أعرّفك بنفسي."],
+   ["My name is Tarek, but the kids call me Coach Tarek.","اسمي طارق، بس الأولاد بيقولولي كوتش طارق."],
+   ["Please, just call me Tarek.","قولّي طارق على طول."]]},
+  {ic:"💼",t:"شغلك",s:[
+   ["I'm a PE teacher.","أنا مدرس تربية بدنية."],
+   ["I teach PE and swimming.","بدرّس تربية بدنية وسباحة."],
+   ["I work at an international school in Riyadh.","بشتغل في مدرسة دولية في الرياض."],
+   ["I'm also a swimming coach.","وأنا كمان مدرب سباحة."],
+   ["I work with kids of all ages.","بشتغل مع أطفال من كل الأعمار."]]},
+  {ic:"⏳",t:"خبرتك",s:[
+   ["I've been teaching for five years.","بقالي خمس سنين بدرّس."],
+   ["I've been coaching swimming since 2015.","بدرّب سباحة من سنة 2015."],
+   ["That's more than ten years in the pool.","يعني أكتر من عشر سنين في حمام السباحة."],
+   ["I really love my job.","أنا بحب شغلي جدًا."]]},
+  {ic:"🌍",t:"منين وعايش فين",s:[
+   ["I'm from Egypt.","أنا من مصر."],
+   ["I'm from Sharqia, in the Nile Delta.","أنا من الشرقية، في الدلتا."],
+   ["I live in Riyadh now.","أنا عايش في الرياض دلوقتي."],
+   ["I live and work in Riyadh.","عايش وبشتغل في الرياض."]]},
+  {ic:"👨‍👩‍👦",t:"عيلتك",s:[
+   ["I'm married.","أنا متجوز."],
+   ["I have a son.","عندي ولد."],
+   ["I'm married, and I have one son.","أنا متجوز وعندي ولد واحد."],
+   ["Family is very important to me.","العيلة مهمة جدًا بالنسبالي."]]},
+  {ic:"⚽",t:"هواياتك",s:[
+   ["In my free time, I like swimming and sports.","في وقت فراغي بحب السباحة والرياضة."],
+   ["I love all kinds of sports.","بحب كل أنواع الرياضة."],
+   ["I also like spending time with my family.","وكمان بحب أقضي وقت مع عيلتي."],
+   ["I try to stay active every day.","بحاول أفضل نشيط كل يوم."]]},
+  {ic:"🗣️",t:"الإنجليزي بتاعك",s:[
+   ["I'm working on my English.","بشتغل على الإنجليزي بتاعي."],
+   ["I understand a lot, but speaking is still hard for me.","بفهم كتير، بس الكلام لسه صعب عليا."],
+   ["I want to speak more confidently at work.","عايز أتكلم بثقة أكتر في الشغل."],
+   ["Sorry, my English isn't perfect yet.","آسف، الإنجليزي بتاعي لسه مش مظبوط أوي."],
+   ["Could you speak a little slower, please?","ممكن تتكلم أبطأ شوية لو سمحت؟"]]}
+ ],
+ short:[
+  ["Hi, I'm Tarek. Nice to meet you.","أهلًا، أنا طارق. اتشرفت بمعرفتك."],
+  ["I'm a PE and swimming teacher at an international school in Riyadh.","أنا مدرس تربية بدنية وسباحة في مدرسة دولية في الرياض."],
+  ["I've been teaching for five years, and I've been coaching swimming since 2015.","بقالي خمس سنين بدرّس، وبدرّب سباحة من 2015."],
+  ["I'm from Egypt, and I'm married with a son.","أنا من مصر، ومتجوز وعندي ولد."]],
+ long:[
+  ["Hi, I'm Tarek. Nice to meet you.","أهلًا، أنا طارق. اتشرفت بمعرفتك."],
+  ["I'm from Sharqia, in Egypt, but I live and work in Riyadh now.","أنا من الشرقية في مصر، بس عايش وبشتغل في الرياض دلوقتي."],
+  ["I'm a PE teacher at an international school, and I teach swimming too.","أنا مدرس تربية بدنية في مدرسة دولية، وبدرّس سباحة كمان."],
+  ["I've been teaching for five years.","بقالي خمس سنين بدرّس."],
+  ["I've been coaching swimming since 2015, so that's more than ten years in the pool.","بدرّب سباحة من 2015، يعني أكتر من عشر سنين في حمام السباحة."],
+  ["I'm married, and I have a son.","أنا متجوز وعندي ولد."],
+  ["In my free time, I like swimming and all kinds of sports.","في وقت فراغي بحب السباحة وكل أنواع الرياضة."],
+  ["I'm working on my English, because I want to speak more confidently at work.","بشتغل على الإنجليزي بتاعي، علشان عايز أتكلم بثقة أكتر في الشغل."],
+  ["That's a little bit about me.","ده شوية عني."]],
+ sit:[
+  {ic:"🏫",t:"زميل جديد",tip:"بعد ما تعرّف نفسك اسأله هو كمان (What do you teach?)، علشان الكلام يكمّل.",s:[
+   ["Hi, I don't think we've met. I'm Tarek.","أهلًا، أظن إننا ما اتقابلناش قبل كده. أنا طارق."],
+   ["I'm the PE and swimming teacher.","أنا مدرس التربية البدنية والسباحة."],
+   ["You can usually find me in the pool or the sports hall.","غالبًا هتلاقيني في حمام السباحة أو صالة الألعاب."],
+   ["What do you teach?","أنت بتدرّس إيه؟"],
+   ["Let me know if you ever need anything.","لو احتجت أي حاجة قولّي."]]},
+  {ic:"👪",t:"أولياء الأمور",tip:"مع أولياء الأمور قول Mr. Tarek، وابدأ بحاجة كويسة عن ابنهم.",s:[
+   ["Good evening. I'm Mr. Tarek, your son's PE and swimming teacher.","مساء الخير. أنا مستر طارق، مدرس التربية البدنية والسباحة بتاع ابنك."],
+   ["It's nice to finally meet you.","مبسوط إني قابلتك أخيرًا."],
+   ["I've been working with him in the pool this term.","بشتغل معاه في حمام السباحة الترم ده."],
+   ["He's improving a lot, and he works really hard.","هو بيتحسن جدًا وبيتعب على نفسه."],
+   ["Do you have any questions for me?","عندك أي أسئلة ليا؟"]]},
+  {ic:"🧒",t:"أول حصة",tip:"مع الطلبة: جمل قصيرة، وصوت واضح، وابتسامة.",s:[
+   ["Good morning, everyone! My name is Mr. Tarek.","صباح الخير يا جماعة! اسمي مستر طارق."],
+   ["I'm your PE teacher this year.","أنا مدرس التربية البدنية بتاعكم السنة دي."],
+   ["In my class, we have fun, but we follow the rules.","في حصتي بنستمتع، بس بنمشي على القواعد."],
+   ["Safety always comes first, especially in the pool.","الأمان دايمًا الأول، خصوصًا في حمام السباحة."],
+   ["Now, tell me your names, one by one.","يلا قولولي أساميكم، واحد واحد."]]},
+  {ic:"🏊",t:"تدريب السباحة",tip:"في التدريب طمّن السبّاح الجديد، وقوله إنكم هتمشوا خطوة خطوة.",s:[
+   ["Hi, I'm Coach Tarek. Welcome to the team!","أهلًا، أنا كوتش طارق. أهلًا بيك في الفريق!"],
+   ["I've been coaching swimming since 2015.","بدرّب سباحة من 2015."],
+   ["I work with all levels, from beginners to advanced swimmers.","بشتغل مع كل المستويات، من المبتدئين للسبّاحين المتقدمين."],
+   ["Today, I just want to see how you swim.","النهارده أنا بس عايز أشوف أنت بتعوم إزاي."],
+   ["Don't worry, we'll go step by step.","متقلقش، هنمشي خطوة خطوة."]]},
+  {ic:"💼",t:"مقابلة شغل",tip:"في المقابلة: ابدأ بخبرتك، وبعدين نقط قوتك، ومتتكلمش أكتر من دقيقة.",s:[
+   ["Thank you for having me.","شكرًا إنكم إديتوني الفرصة."],
+   ["I'm a PE teacher with five years of teaching experience.","أنا مدرس تربية بدنية وعندي خبرة خمس سنين في التدريس."],
+   ["I've also been coaching swimming since 2015.","وكمان بدرّب سباحة من 2015."],
+   ["I currently work at an international school in Riyadh.","حاليًا بشتغل في مدرسة دولية في الرياض."],
+   ["I'm good at motivating kids and keeping them safe.","أنا شاطر في إني أحمّس الأطفال وأحافظ على أمانهم."],
+   ["I'm always trying to learn and improve.","دايمًا بحاول أتعلم وأتحسن."]]},
+  {ic:"🎉",t:"حد جديد في مناسبة",tip:"في المناسبات: عرّف نفسك في جملتين، وبعدين اسأله هو بيشتغل إيه.",s:[
+   ["Hi, I'm Tarek. Nice to meet you.","أهلًا، أنا طارق. اتشرفت بمعرفتك."],
+   ["I'm a teacher. I teach PE and swimming.","أنا مدرس. بدرّس تربية بدنية وسباحة."],
+   ["I'm from Egypt, but I live here in Riyadh.","أنا من مصر، بس عايش هنا في الرياض."],
+   ["What about you? What do you do?","وأنت؟ بتشتغل إيه؟"],
+   ["Oh, really? That sounds interesting.","بجد؟ ده شكله ممتع."]]}
+ ],
+ /* [السؤال، معناه، رد نموذجي، معناه] */
+ qa:[
+  ["Where are you from?","أنت منين؟","I'm from Egypt, from Sharqia.","أنا من مصر، من الشرقية."],
+  ["What do you do?","بتشتغل إيه؟","I'm a PE and swimming teacher.","أنا مدرس تربية بدنية وسباحة."],
+  ["Where do you work?","بتشتغل فين؟","I work at an international school in Riyadh.","بشتغل في مدرسة دولية في الرياض."],
+  ["How long have you been teaching?","بقالك قد إيه بتدرّس؟","I've been teaching for five years.","بقالي خمس سنين بدرّس."],
+  ["How long have you been a swimming coach?","بقالك قد إيه مدرب سباحة؟","Since 2015, so more than ten years.","من 2015، يعني أكتر من عشر سنين."],
+  ["Why did you choose swimming?","ليه اخترت السباحة؟","Because I love the water, and I love working with kids.","علشان بحب المية، وبحب الشغل مع الأطفال."],
+  ["Are you married?","أنت متجوز؟","Yes, I am. I have a son.","أيوه. وعندي ولد."],
+  ["Do you like living in Riyadh?","بتحب العيشة في الرياض؟","Yes, I do. It's a big city, and there's a lot to do.","أيوه. مدينة كبيرة وفيها حاجات كتير تعملها."],
+  ["Do you miss Egypt?","مصر وحشاك؟","Yes, sometimes. I miss my family and friends there.","أيوه، ساعات. بتوحشني عيلتي وأصحابي هناك."],
+  ["What do you do in your free time?","بتعمل إيه في وقت فراغك؟","I like swimming and sports, and I spend time with my family.","بحب السباحة والرياضة، وبقضي وقت مع عيلتي."],
+  ["What do you like most about your job?","أكتر حاجة بتحبها في شغلك إيه؟","I love seeing the kids improve, especially in the pool.","بحب أشوف الأطفال بيتحسنوا، خصوصًا في حمام السباحة."],
+  ["Your English is good! Where did you learn it?","الإنجليزي بتاعك كويس! اتعلمته فين؟","Thank you! I'm still learning. I practice every day.","شكرًا! لسه بتعلم. بتمرن كل يوم."]
+ ]
+};
+/* جمل «عرّف نفسك» بتدخل LIB علشان ⭐ يضيفها للمراجعة */
+function introAll(){const a=[];INTRO.blocks.forEach(g=>g.s.forEach(s=>a.push(s)));INTRO.short.concat(INTRO.long).forEach(s=>a.push(s));
+  INTRO.sit.forEach(g=>g.s.forEach(s=>a.push(s)));INTRO.qa.forEach(q=>{a.push([q[0],q[1]]);a.push([q[2],q[3]])});return a}
+introAll().forEach(s=>{const id=hid(s[0]);if(!LIB[id])LIB[id]={e:s[0],p:pron(s[0])||"",a:s[1],lv:2}});
 
 /* ============ الحفظ ============
    P = {done:{يوم:1}, dates:[أيام التمرين], srs:{id:{b,due,t}}, mine:{id:{e,a,p,t,del}}, set:{pr,t}}
@@ -762,7 +886,7 @@ function badge(){const n=dueIds().length,b=$("dueB");b.hidden=!n;b.textContent=n
 function draw(){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===TAB));
   badge();
-  if(TAB==="review")renderReview();else if(TAB==="mine")renderMine();else if(TAB==="dict")renderDict();else if(TAB==="set")renderSet();else renderLesson();
+  if(TAB==="review")renderReview();else if(TAB==="mine")renderMine();else if(TAB==="dict")renderDict();else if(TAB==="intro")renderIntro();else if(TAB==="set")renderSet();else renderLesson();
 }
 /* بعد ما الداتا تيجي من جهاز تاني: نحدّث من غير ما نمسح اللي أنت بتعمله */
 function refresh(){
@@ -770,6 +894,7 @@ function refresh(){
   if(TAB==="lesson"){const h=$("hdr");if(h)h.outerHTML=LV===2?hdr2HTML():hdrHTML();const b=$("dueBox");if(b)b.outerHTML=dueHTML();if(LV===2)updateDone2();else updateDone()}
   else if(TAB==="mine"){const l=$("mList");if(l)l.innerHTML=mineList()}
   else if(TAB==="dict"){const r=$("dres");if(r)r.innerHTML=dictRes()}
+  else if(TAB==="intro")document.querySelectorAll("[data-st]").forEach(b=>{const s=!!P.srs[b.dataset.st];b.textContent=s?"✅":"⭐";b.setAttribute("aria-label",s?"في المراجعة":"ضيف للمراجعة")});
   else if(TAB==="set")renderSet();
   else if(TAB==="review"&&(!RV||RV.end))renderReview();
 }
@@ -1138,6 +1263,55 @@ function renderReview(){
   $("view").innerHTML=h;
 }
 
+/* ============ عرّف نفسك ============ */
+let IS=0,ISUB="short",ISIT=0,IHIDE=false;const IREV={},IQREV={};
+const ISECS=["١ الجمل","٢ تعريفي","٣ المواقف","٤ الأسئلة"];
+function renderIntro(){
+  let h=`<h1>🙋 عرّف نفسك</h1>
+  <div class="seg seg4" style="margin:8px 0">${ISECS.map((t,i)=>`<button type="button" class="${IS===i?"on":""}" onclick="iSec(${i})">${t}</button>`).join("")}</div>`;
+  if(IS===0){
+    h+=`<div class="ar">جمل التعريف حتة حتة. اسمع كل جملة، وقولها بصوتك بالـ 🎤، واضغط ⭐ علشان تدخل المراجعة.</div>`;
+    INTRO.blocks.forEach((g,gi)=>{h+=`<h3>${g.ic} ${esc(g.t)}</h3><div class="card">${g.s.map((s,i)=>iRow(s,"b"+gi+"_"+i)).join("")}</div>`});
+  }else if(IS===1){
+    const L=INTRO[ISUB];
+    h+=`<div class="ar">تعريفك أنت بمعلوماتك. اسمعه كله، وبعدين قوله جملة جملة. ولما تتعوّد عليه، اضغط «اختبر نفسك» فيستخبى الإنجليزي وتقوله من دماغك.</div>
+    <div class="seg" style="margin:8px 0"><button type="button" class="${ISUB==="short"?"on":""}" onclick="iSub('short')">قصير · 30 ثانية</button><button type="button" class="${ISUB==="long"?"on":""}" onclick="iSub('long')">كامل · دقيقة</button></div>
+    <div class="row"><button type="button" class="ib" onclick="iPlay()">🔊 اسمع التعريف كله</button><button type="button" class="ib" onclick="iHide()">${IHIDE?"👁 اعرض الإنجليزي":"🙈 اختبر نفسك"}</button></div>
+    <div class="card">${L.map((s,i)=>iRow(s,"m"+ISUB+"_"+i,IHIDE)).join("")}</div>`;
+  }else if(IS===2){
+    const g=INTRO.sit[ISIT];
+    h+=`<div class="ar">طريقة تعريفك بتختلف حسب أنت بتكلّم مين. اختار الموقف:</div>
+    <div class="seg" style="margin:8px 0">${INTRO.sit.map((x,i)=>`<button type="button" class="${ISIT===i?"on":""}" onclick="iSit(${i})">${x.ic} ${esc(x.t)}</button>`).join("")}</div>
+    <div class="card"><b>${g.ic} ${esc(g.t)}</b><div class="ar" style="margin-top:4px">💡 ${esc(g.tip)}</div>
+    <div class="row"><button type="button" class="ib" onclick="iPlay()">🔊 اسمع الكل</button></div></div>
+    <div class="card">${g.s.map((s,i)=>iRow(s,"s"+ISIT+"_"+i)).join("")}</div>`;
+  }else{
+    h+=`<div class="ar">الأسئلة اللي بتيجي بعد ما تعرّف نفسك. اسمع السؤال، ورد بصوتك بكلامك، وبعدين قارن بالرد النموذجي. (النسبة بتقارن ردك بالرد النموذجي، فلو قلت حاجة صح بكلام تاني عادي.)</div>`;
+    INTRO.qa.forEach((q,i)=>{
+      h+=`<div class="card"><div class="wl"><span class="en">${esc(q[0])}</span>${sayBtn(q[0])}</div><div class="ar">${esc(q[1])}</div>
+      <div class="row"><button type="button" class="ib" data-mic="${esc(q[2])}" data-rid="iq${i}">🎤 رد</button>${IQREV[i]?"":`<button type="button" class="ib" onclick="iqShow(${i})">👁 الرد النموذجي</button>`}</div>
+      <div class="res" id="iq${i}">${micRes("iq"+i)}</div>
+      ${IQREV[i]?`<div class="wrow" style="border-top:1px solid var(--line);margin-top:6px"><div class="wl"><span class="en" style="color:var(--ok)">${esc(q[2])}</span>${sayBtn(q[2])}${starBtn(hid(q[2]))}</div>${prDiv(q[2])}<div class="am">${esc(q[3])}</div></div>`:""}</div>`;
+    });
+  }
+  $("view").innerHTML=h;
+}
+/* سطر جملة: إنجليزي + 🔊 + 🎤 + ⭐، والنطق والمعنى تحت. hide = اختبر نفسك */
+function iRow(s,k,hide){
+  const en=s[0],id=hid(en),shut=hide&&!IREV[k];
+  return `<div class="wrow">${shut?`<div class="am big" style="font-size:18px">${esc(s[1])}</div><div class="row" style="margin-top:4px"><button type="button" class="ib sm" data-mic="${esc(en)}" data-rid="ir${k}">🎤 قولها</button><button type="button" class="ib sm" onclick="iRev('${k}')">👁 اكشف</button></div>`
+    :`<div class="wl"><span class="en" style="font-size:17px">${esc(en)}</span>${sayBtn(en)}<button type="button" class="ib sm" data-mic="${esc(en)}" data-rid="ir${k}" aria-label="قولها">🎤</button>${starBtn(id)}</div>${prDiv(en)}<div class="am">${esc(s[1])}</div>`}
+  <div class="res" id="ir${k}" style="min-height:0">${micRes("ir"+k)}</div></div>`;
+}
+function iRe(){stopRec();renderIntro()}
+function iSec(n){IS=n;iRe();window.scrollTo(0,0)}
+function iSub(s){ISUB=s;iRe()}
+function iSit(n){ISIT=n;iRe()}
+function iHide(){IHIDE=!IHIDE;for(const k in IREV)delete IREV[k];iRe()}
+function iRev(k){IREV[k]=true;iRe();say(document.querySelector('[data-rid="ir'+k+'"]').dataset.mic)}
+function iqShow(i){IQREV[i]=true;iRe();say(INTRO.qa[i][2])}
+function iPlay(){const L=IS===1?INTRO[ISUB]:INTRO.sit[ISIT].s;sayQ(L.map(s=>({t:s[0]})))}
+
 /* ============ القاموس ============ */
 let DQ="",DQT=null;const DOPEN={};
 function renderDict(){
@@ -1284,7 +1458,7 @@ function renderSet(){
     ٣) لو لسه مش شغال من أيقونة الشاشة الرئيسية، افتح التطبيق من Safari. كل الحاجات التانية بتشتغل عادي من غير المايك.</div></div>
   <div class="card"><b>📅 أيام التمرين</b><div class="ar">${P.dates.length} يوم${P.dates.length?" · آخر يوم: "+esc(P.dates[P.dates.length-1]):""}</div></div>
   <button type="button" class="btn2" id="outBtn" onclick="signOutTap()">${OUTARM?"متأكد؟ اضغط تاني":"تسجيل الخروج"}</button>
-  <div class="ar" style="text-align:center;margin-top:12px">English v3 · 2026-12-18</div>`;
+  <div class="ar" style="text-align:center;margin-top:12px">English v4 · 2026-12-18</div>`;
 }
 function setPr(v){P.set={pr:v,t:Date.now()};save();renderSet()}
 function signOutTap(){
